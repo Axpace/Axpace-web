@@ -1,0 +1,371 @@
+.axh .ss-stage {
+  overflow: hidden;
+  background: var(--well);
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  --ss-font: var(--font-display);
+  --ss-mono: var(--font-mono);
+  --ss-canvas: #eef0f4;
+  --ss-chrome: #f4f6f9;
+  --ss-surface: #ffffff;
+  --ss-raised: #ffffff;
+  --ss-line: #dfe3ea;
+  --ss-line-faint: #ebeef3;
+  --ss-text-strong: #10131a;
+  --ss-text: #565e6e;
+  --ss-text-faint: #868e9e;
+  --ss-icon: #565e6e;
+  --ss-icon-faint: #98a0af;
+  --ss-accent: #1e4fd6;
+  --ss-accent-soft: #e8effd;
+  --ss-accent-text: #1840b0;
+  --ss-success: #0f8a5f;
+  --ss-success-soft: #e6f5ee;
+  --ss-success-text: #0c6e4b;
+  --ss-radius-sm: 6px;
+  --ss-radius-md: 8px;
+  --ss-radius-window: 12px;
+  --ss-radius-pill: 999px;
+}
+
+.axh-win {
+  position: absolute;
+  top: 32px;
+  left: 136px;
+  width: 756px;
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.axh .ss-stage[data-layout="compact"] .axh-win {
+  top: 20px;
+  left: 20px;
+  width: 368px;
+}
+
+.axh-side {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 14px 10px;
+}
+
+.axh-nav {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--ss-radius-sm);
+}
+
+.axh-nav[data-active] {
+  background: var(--ss-ink-1);
+}
+
+.axh-nav[data-active] .axh-nav__bar {
+  flex: 1;
+}
+
+.axh-body {
+  min-height: 440px;
+  padding: 22px 64px 0 26px;
+  background: var(--ss-surface);
+}
+
+.axh .ss-stage[data-layout="compact"] .axh-body {
+  min-height: 310px;
+  padding: 18px 34px 0 18px;
+}
+
+.axh-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.axh-title {
+  margin: 0;
+  color: var(--ss-text-strong);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.axh-hub {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ss-text);
+  font-family: var(--ss-mono);
+  font-size: 12px;
+}
+
+.axh-list {
+  border-top: 1px solid var(--ss-line-faint);
+}
+
+.axh-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 98px 58px;
+  align-items: center;
+  gap: 16px;
+  height: 62px;
+  border-bottom: 1px solid var(--ss-line-faint);
+  white-space: nowrap;
+}
+
+.axh .ss-stage[data-layout="compact"] .axh-row {
+  grid-template-columns: minmax(0, 1fr) 92px 48px;
+  gap: 10px;
+}
+
+.axh-lines {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+}
+
+.axh-lines .ss-bar {
+  max-width: 100%;
+}
+
+.axh-msg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  color: var(--ss-text-strong);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.axh-msg-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.axh-proof {
+  padding: 1px 7px;
+  border: 1px solid var(--ss-line);
+  border-radius: var(--ss-radius-pill);
+  color: var(--ss-text);
+  font-family: var(--ss-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  will-change: transform;
+}
+
+.axh-proof[data-on] {
+  opacity: 1;
+}
+
+.axh .ss-stage[data-layout="compact"] .axh-proof {
+  display: none;
+}
+
+.axh-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 16px;
+  color: var(--ss-text);
+  font-size: 12px;
+}
+
+.axh-meta__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.axh-meta svg {
+  color: var(--ss-icon-faint);
+}
+
+.axh-when {
+  color: var(--ss-text-faint);
+}
+
+.axh .ss-stage[data-layout="compact"] .axh-when {
+  display: none;
+}
+
+.axh-action-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.axh-approve-btn[data-phase="running"] {
+  color: var(--ss-text);
+}
+
+.axh-approve-btn[data-phase="settled"] {
+  background: var(--ss-success-soft);
+  color: var(--ss-success-text);
+  box-shadow: none;
+}
+
+.axh-btn-icon {
+  display: grid;
+  place-items: center;
+  width: 12px;
+  height: 12px;
+}
+
+.axh-btn-icon > * {
+  grid-area: 1 / 1;
+  transition: opacity 0.2s ease;
+}
+
+.axh-btn-icon[data-settled] .ss-spinner,
+.axh-btn-icon:not([data-settled]) .axh-check {
+  opacity: 0;
+}
+
+.axh-btn-label {
+  display: grid;
+  justify-items: start;
+  overflow: hidden;
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.axh-btn-word {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.14s ease, visibility 0s linear 0.14s;
+}
+
+.axh-btn-word[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.18s ease 0.08s, visibility 0s;
+}
+
+.axh-badge-old {
+  color: var(--ss-text);
+}
+
+.axh-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.axh-amount {
+  justify-self: end;
+  font-family: var(--ss-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ss-text);
+  transition: color 200ms ease;
+}
+
+.axh-amount[data-settled] {
+  color: var(--ss-success-text);
+  font-weight: 600;
+}
+
+.axh-amount--live::before {
+  content: "+";
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  max-width: 0;
+  opacity: 0;
+  transition: max-width 220ms ease, opacity 180ms ease;
+}
+
+.axh-amount--live[data-settled]::before {
+  max-width: 1.2ch;
+  opacity: 1;
+}
+
+.axh-row--filler > .ss-bar:last-child {
+  justify-self: end;
+}
+
+/* Escrow receipt satellite straddling the lower-left sidebar edge */
+.axh-sat {
+  position: absolute;
+  left: 32px;
+  top: 204px;
+  width: 212px;
+  padding: 14px;
+  background: var(--ss-surface);
+  border-radius: 10px;
+  box-shadow: var(--ss-shadow-satellite);
+  display: grid;
+  gap: 10px;
+}
+
+.axh-sat__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.axh-sat__title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ss-text-strong);
+}
+
+.axh-sat__rows {
+  display: grid;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ss-line-faint);
+}
+
+.axh-sat__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11.5px;
+}
+
+.axh-sat__key {
+  color: var(--ss-text);
+}
+
+.axh-sat__val {
+  font-family: var(--ss-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ss-text-strong);
+  white-space: nowrap;
+}
+
+.axh-sat__val--ok[data-settled] {
+  color: var(--ss-success-text);
+}
+
+.axh-sat__state {
+  display: grid;
+  justify-items: end;
+}
+
+.axh-sat__word {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.16s ease, visibility 0s linear 0.16s;
+}
+
+.axh-sat__word[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s ease 0.08s, visibility 0s;
+}
