@@ -46,6 +46,9 @@ export function Layout({ children }: { children?: ReactNode }) {
             <NavLink to="/docs" className={navClass}>
               {t("Docs", "문서")}
             </NavLink>
+            <NavLink to="/download" className={navClass}>
+              {t("Download", "다운로드")}
+            </NavLink>
             <NavLink to="/pricing" className={navClass}>
               {t("Pricing", "가격표")}
             </NavLink>
@@ -133,6 +136,9 @@ export function Layout({ children }: { children?: ReactNode }) {
                 </li>
                 <li>
                   <Link to="/dashboard">{t("Dashboard", "대시보드")}</Link>
+                </li>
+                <li>
+                  <Link to="/download">{t("Download", "다운로드")}</Link>
                 </li>
                 <li>
                   <Link to="/pricing">{t("Pricing", "가격표")}</Link>

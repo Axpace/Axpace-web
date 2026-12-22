@@ -1,0 +1,197 @@
+.axit .ss-stage {
+  overflow: hidden;
+  background: var(--well);
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  --ss-font: var(--font-display);
+  --ss-mono: var(--font-mono);
+  --ss-canvas: #eef0f4;
+  --ss-chrome: #f4f6f9;
+  --ss-surface: #ffffff;
+  --ss-raised: #ffffff;
+  --ss-line: #dfe3ea;
+  --ss-line-faint: #ebeef3;
+  --ss-text-strong: #10131a;
+  --ss-text: #565e6e;
+  --ss-text-faint: #868e9e;
+  --ss-accent: #1e4fd6;
+  --ss-accent-soft: #e8effd;
+  --ss-accent-text: #1840b0;
+  --ss-success: #0f8a5f;
+  --ss-success-soft: #e6f5ee;
+  --ss-success-text: #0c6e4b;
+  --ss-radius-window: 12px;
+}
+
+.axit .axit-win {
+  position: absolute;
+  top: 28px;
+  left: 132px;
+  width: 760px;
+  height: 296px;
+  --ss-term-bg: #12151e;
+  --ss-term-path: #6e7b94;
+  --ss-term-sigil: #5b8cff;
+}
+
+.axit .ss-stage[data-layout="compact"] .axit-win {
+  top: 18px;
+  left: 18px;
+  width: 366px;
+  height: 236px;
+}
+
+.axit .axit-term {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 28px 18px 136px;
+  color: #cfd6e4;
+  font: 12.5px/1.65 var(--ss-mono);
+}
+
+.axit .ss-stage[data-layout="compact"] .axit-term {
+  gap: 6px;
+  padding: 6px 24px 14px 10px;
+  font: 11px/1.6 var(--ss-mono);
+}
+
+.axit .axit-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  white-space: nowrap;
+}
+
+.axit .axit-line[data-show] {
+  opacity: 1;
+}
+
+.axit .axit-dl {
+  gap: 12px;
+}
+
+.axit .axit-meter {
+  width: 116px;
+  height: 5px;
+  flex: none;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.axit .ss-stage[data-layout="compact"] .axit-meter {
+  width: 68px;
+}
+
+.axit .axit-size {
+  font-variant-numeric: tabular-nums;
+  color: #eef2fa;
+  font-weight: 500;
+}
+
+.axit .axit-mark {
+  display: inline-block;
+  width: 1ch;
+  flex: none;
+  text-align: center;
+}
+
+.axit .axit-ok {
+  color: #34d399;
+  font-weight: 700;
+}
+
+.axit .axit-dim {
+  color: #7b8499;
+}
+
+.axit .axit-hi {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.axit .axit-ver {
+  margin-top: -2px;
+}
+
+.axit .axit-done-prompt {
+  margin-top: 8px;
+}
+
+/* Integrity satellite straddling the terminal's left edge at the exact same 28px gutter */
+.axit .axit-sat {
+  position: absolute;
+  left: 28px;
+  top: 132px;
+  width: 212px;
+  padding: 14px;
+  background: var(--ss-surface);
+  border-radius: 10px;
+  box-shadow: var(--ss-shadow-satellite);
+  display: grid;
+  gap: 10px;
+}
+
+.axit .axit-sat__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.axit .axit-sat__title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ss-text-strong);
+}
+
+.axit .axit-sat__rows {
+  display: grid;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ss-line-faint);
+}
+
+.axit .axit-sat__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11.5px;
+}
+
+.axit .axit-sat__key {
+  color: var(--ss-text);
+}
+
+.axit .axit-sat__val {
+  font-family: var(--ss-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ss-text-strong);
+  white-space: nowrap;
+}
+
+.axit .axit-sat__val--ok {
+  color: var(--ss-success-text);
+}
+
+.axit .axit-sat__state {
+  display: grid;
+  justify-items: end;
+}
+
+.axit .axit-sat__word {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.16s ease, visibility 0s linear 0.16s;
+}
+
+.axit .axit-sat__word[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s ease 0.08s, visibility 0s;
+}

@@ -10,6 +10,7 @@ import { CreditsExtensionPage } from "./pages/CreditsExtensionPage";
 import { DashboardPage, TelemetryPage } from "./pages/DashboardPage";
 import { DirectoryPage } from "./pages/DirectoryPage";
 import { DocsPage } from "./pages/DocsPage";
+import { DownloadPage } from "./pages/DownloadPage";
 import { LandingPage } from "./pages/LandingPage";
 import { LoginPage } from "./pages/LoginPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -25,6 +26,7 @@ export function App() {
             <BrowserRouter>
               <Routes>
                 <Route path="/" element={<LandingPage />} />
+                <Route path="/download" element={<DownloadPage />} />
 
                 <Route element={<Layout />}>
                   <Route path="/docs" element={<DocsPage />} />

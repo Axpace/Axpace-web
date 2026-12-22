@@ -40,6 +40,7 @@ export function LandingPage() {
             <a href="#features">{t("Capabilities", "핵심 기능")}</a>
             <a href="#remote">{t("Remote Control", "원격 제어")}</a>
             <a href="#setup">{t("Quickstart", "설치 가이드")}</a>
+            <Link to="/download">{t("Download", "다운로드")}</Link>
             <Link to="/docs">{t("Docs", "문서")}</Link>
             <Link to="/pricing">{t("Pricing", "가격표")}</Link>
             <a href="https://github.com/Axpace/Axpace" target="_blank" rel="noopener noreferrer">
@@ -82,9 +83,9 @@ export function LandingPage() {
               </p>
 
               <div className="axl-hero-cta">
-                <a href="#setup" className="axl-btn-primary">
-                  {t("Install CLI", "CLI 설치하기")}
-                </a>
+                <Link to="/download" className="axl-btn-primary">
+                  {t("Download CLI", "CLI 다운로드")}
+                </Link>
                 <button type="button" onClick={copyInstall} className="axl-cmd-pill">
                   <span>$ {INSTALL_CMD}</span>
                   <span className="axl-cmd-badge">
@@ -249,6 +250,7 @@ axpace serve --remote-control`}
           </div>
           <div className="axl-footer-links">
             <Link to="/dashboard">{t("Dashboard", "대시보드")}</Link>
+            <Link to="/download">{t("Download", "다운로드")}</Link>
             <Link to="/docs">{t("Docs", "문서")}</Link>
             <Link to="/pricing">{t("Pricing", "크레딧 가격표")}</Link>
             <Link to="/ext/credits/v1">/ext/credits/v1</Link>

@@ -1,0 +1,413 @@
+.axl-nav a.is-active {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.axdl-eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.axdl-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.axdl-release-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  transition: color 140ms ease;
+}
+
+.axdl-release-link:hover {
+  color: var(--cobalt);
+}
+
+.axdl-cmd-pill {
+  max-width: 100%;
+}
+
+.axdl-cmd-pill-text {
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.axdl-cmd-pill-text::-webkit-scrollbar {
+  display: none;
+}
+
+.axdl-cmd-pill .axl-cmd-badge {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.axdl-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--emerald);
+}
+
+/* Install methods */
+.axdl-install-panel {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.axdl-install-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.axdl-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--well);
+}
+
+.axdl-seg-btn {
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+  white-space: nowrap;
+}
+
+.axdl-seg-btn:hover {
+  color: var(--ink);
+}
+
+.axdl-seg-btn[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(16, 19, 26, 0.08);
+}
+
+.axdl-install-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.axdl-install-body {
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.axdl-cmd-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--obsidian);
+  color: #eef2fa;
+}
+
+.axdl-cmd-box--multiline {
+  align-items: flex-start;
+}
+
+.axdl-cmd-code {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  color: #eef2fa;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.axdl-cmd-prompt {
+  color: #5b8cff;
+  user-select: none;
+  margin-right: 8px;
+}
+
+.axdl-copy-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.07);
+  color: #eef2fa;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.axdl-copy-dark:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+.axdl-install-note {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  word-break: keep-all;
+}
+
+/* Prebuilt binaries editorial matrix */
+.axdl-sec-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.axdl-sec-row .axl-sec-head {
+  margin-bottom: 0;
+}
+
+.axdl-checksum-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+  transition: border-color 140ms ease, color 140ms ease;
+}
+
+.axdl-checksum-link:hover {
+  border-color: #c5ccd8;
+  color: var(--ink);
+}
+
+.axdl-matrix {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.axdl-row {
+  display: grid;
+  grid-template-columns: minmax(210px, 1.15fr) minmax(240px, 1.35fr) 82px auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--rule);
+  transition: background 140ms ease;
+}
+
+.axdl-row:last-child {
+  border-bottom: 0;
+}
+
+.axdl-row:hover {
+  background: #fafbfd;
+}
+
+.axdl-row[data-recommended="true"] {
+  background: #f5f8ff;
+}
+
+.axdl-row[data-recommended="true"]:hover {
+  background: #eff4ff;
+}
+
+.axdl-plat {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.axdl-plat-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.axdl-plat-os {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.axdl-plat-arch {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.axdl-rec-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--cobalt-soft);
+  color: var(--cobalt);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.axdl-plat-note {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.axdl-file {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.axdl-filename {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.axdl-sha-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  cursor: pointer;
+  justify-self: start;
+  transition: color 140ms ease;
+}
+
+.axdl-sha-btn:hover {
+  color: var(--cobalt);
+}
+
+.axdl-size {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.axdl-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.axdl-dl-btn:hover {
+  border-color: #c5ccd8;
+  background: var(--paper);
+}
+
+.axdl-dl-btn--primary {
+  border-color: var(--cobalt);
+  background: var(--cobalt);
+  color: #ffffff;
+}
+
+.axdl-dl-btn--primary:hover {
+  border-color: #1741b8;
+  background: #1741b8;
+}
+
+@media (max-width: 860px) {
+  .axdl-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 14px;
+    padding: 16px 18px;
+  }
+
+  .axdl-file {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .axdl-size {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .axdl-cmd-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .axdl-copy-dark {
+    align-self: flex-start;
+  }
+}

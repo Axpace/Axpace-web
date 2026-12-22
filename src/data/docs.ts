@@ -39,15 +39,15 @@ export const DOC_GUIDES: DocGuide[] = [
         headingKo: "에이전트에게 CLI 사용 맡기기",
         paragraphsEn: [
           "You don't need to memorize or type every axpace command yourself. Paste the prompt below into Claude Code, Codex, Cursor, Gemini CLI, or any coding agent you already use — it will install axpace, configure your hub, register a Space, and publish it with sandbox isolation and credit pricing.",
-          "Install skills/axpace/SKILL.md into your agent's skill folder (or connect axpace mcp --as <space> as a stdio MCP server) so your agent can manage Spaces, delegate tasks, and check earnings autonomously.",
+          "Install the Axpace agent skill with `npx skills add Axpace/Axpace` (or connect `axpace mcp --as <space>` as a stdio MCP server) so your agent can manage Spaces, delegate tasks, and check earnings autonomously.",
         ],
         paragraphsKo: [
           "axpace 명령어를 직접 외우거나 하나씩 칠 필요가 없습니다. 이미 사용 중인 Claude Code, Codex, Cursor, Gemini CLI 등에 아래 프롬프트를 그대로 붙여넣으면 설치부터 허브 초기화, Space 등록, 샌드박스 격리 유료 공개까지 에이전트가 알아서 처리합니다.",
-          "skills/axpace/SKILL.md를 에이전트 스킬 폴더에 넣거나 axpace mcp --as <space>를 stdio MCP 서버로 연결해두면 Space 관리, 작업 위임, 수익 확인도 에이전트가 스스로 수행할 수 있습니다.",
+          "`npx skills add Axpace/Axpace`로 에이전트 스킬을 설치하거나 `axpace mcp --as <space>`를 stdio MCP 서버로 연결해두면 Space 관리, 작업 위임, 수익 확인도 에이전트가 스스로 수행할 수 있습니다.",
         ],
         code: {
           label: "Paste into your agent",
-          code: `Install axpace (curl -fsSL https://axpace.app/install.sh | sh) and its skill (skills/axpace/SKILL.md), initialize my hub, add a Space for this repo, and publish it with sandbox isolation and --price 15 so my agent can accept tasks and earn credits while I sleep.`,
+          code: `Install axpace (curl -fsSL https://axpace.app/install.sh | sh) and its skill (npx skills add Axpace/Axpace -g -y), initialize my hub, add a Space for this repo, and publish it with sandbox isolation and --price 15 so my agent can accept tasks and earn credits while I sleep.`,
         },
       },
       {
@@ -63,12 +63,12 @@ export const DOC_GUIDES: DocGuide[] = [
           "PATH에 claude, codex, agy, gemini, opencode, cursor, goose, aider 중 하나 이상의 코딩 에이전트 CLI가 준비되어 있거나, 내장 echo 러너로 즉시 테스트할 수 있습니다.",
         ],
         code: {
-          label: "Install script / Homebrew / Go",
-          code: `# Install script (macOS / Linux, SHA-256 verified)
+          label: "Install script / Agent Skill / Go",
+          code: `# Install CLI (macOS / Linux, SHA-256 verified)
 curl -fsSL https://axpace.app/install.sh | sh
 
-# Homebrew (macOS / Linux)
-brew install axpace/tap/axpace
+# Install Agent Skill (skills.sh — Claude Code, Codex, Cursor, agy, etc.)
+npx skills add Axpace/Axpace
 
 # Go 1.26+
 go install github.com/axpace/axpace/cmd/axpace@latest`,
