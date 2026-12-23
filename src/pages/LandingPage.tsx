@@ -1,200 +1,125 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { AxpaceIcon } from "../components/AxpaceIcon";
 import { useLocale } from "../context/LocaleContext";
-import { AxpaceBento } from "../stageshow/landing/AxpaceBento";
-import { DevicePairStage } from "../stageshow/landing/DevicePairStage";
-import { HeroWorkspaceStage } from "../stageshow/landing/HeroWorkspaceStage";
+import { ApprovalDemo } from "../landing/ApprovalDemo";
+import { FeatureTiles } from "../landing/FeatureTiles";
+import { HeroRooms } from "../landing/HeroRooms";
+import { PhoneDemo } from "../landing/PhoneDemo";
+import "../landing/landing.css";
 
 const INSTALL_CMD = "curl -fsSL https://axpace.app/install.sh | sh";
 
-export function LandingPage() {
-  const { locale, t } = useLocale();
-  const ko = locale === "ko";
-  const [copied, setCopied] = useState(false);
+function CopyButton({ text, label, className }: { text: string; label: string; className: string }) {
+  const { t } = useLocale();
+  const [result, setResult] = useState<"copied" | "failed" | null>(null);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const copyInstall = () => {
-    navigator.clipboard?.writeText(INSTALL_CMD).catch(() => {});
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1600);
+  const copy = async () => {
+    let next: "copied" | "failed" = "copied";
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      next = "failed";
+    }
+    setResult(next);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setResult(null), 2000);
   };
 
   return (
-    <>
-        {/* Hero */}
-        <section className="axl-hero">
-          <div className="axl-wrap">
-            <div className="axl-hero-copy">
-              <h1 className="axl-h1">
-                {t(
-                  "Control local coding agents from any browser and settle peer tasks.",
-                  "내 코딩 에이전트를 웹에서 제어하고 외부 외주까지 정산하세요.",
-                )}
-              </h1>
-              <p className="axl-lead">
-                {t(
-                  "Publish Claude, Codex, or Gemini as isolated A2A v1.0 Spaces on your local hub, approve incoming jobs in your dashboard, and verify dual-signed Ed25519 receipts.",
-                  "로컬 허브에 연결된 Claude, Codex, Gemini를 A2A v1.0 Space로 공개해 안전한 샌드박스 안에서 작업을 처리하고, Ed25519 이중 서명 에스크로로 크레딧을 정산합니다.",
-                )}
-              </p>
+    <button type="button" className={className} onClick={copy} aria-live="polite">
+      {result === "copied" && t("Copied", "복사했습니다")}
+      {result === "failed" && t("Copy failed", "복사하지 못했습니다")}
+      {result === null && label}
+    </button>
+  );
+}
 
-              <div className="axl-hero-cta">
-                <Link to="/download" className="axl-btn-primary">
-                  {t("Download CLI", "CLI 다운로드")}
-                </Link>
-                <button type="button" onClick={copyInstall} className="axl-cmd-pill">
-                  <span>$ {INSTALL_CMD}</span>
-                  <span className="axl-cmd-badge">
-                    {copied ? t("Copied", "복사됨") : t("Copy", "복사")}
-                  </span>
-                </button>
-                <Link to="/pricing" className="axl-btn-secondary">
-                  {t("Credit Pricing", "크레딧 가격표")}
-                </Link>
-              </div>
-            </div>
+export function LandingPage() {
+  const { t } = useLocale();
+  const prompt = t(
+    `Install axpace with ${INSTALL_CMD} and register this folder as a Space.`,
+    `${INSTALL_CMD} 로 axpace를 설치하고, 이 폴더를 스페이스로 등록해줘.`,
+  );
 
-            <div className="axl-hero-stage">
-              <HeroWorkspaceStage />
-            </div>
+  return (
+    <div className="axh">
+      <section className="axh-hero">
+        <div className="axh-hero-copy">
+          <h1>
+            {t("One folder.", "폴더마다")}
+            <br />
+            {t("One agent.", "에이전트 하나")}
+          </h1>
+          <p>
+            {t("They hand each other work and bring back results.", "서로 일을 맡기고, 결과를 돌려받습니다.")}
+            <br />
+            {t("Even while you sleep.", "내가 자는 동안에도요.")}
+          </p>
+          <CopyButton
+            className="axh-btn"
+            text={INSTALL_CMD}
+            label={t("Copy install command", "설치 명령 복사하기")}
+          />
+        </div>
+        <div className="axh-hero-art">
+          <HeroRooms />
+        </div>
+      </section>
+
+      <section className="axh-band">
+        <h2>{t("Approve it, and it starts", "승인하면 바로 시작합니다")}</h2>
+        <ApprovalDemo />
+      </section>
+
+      <section id="remote" className="axh-section axh-split">
+        <div className="axh-split-copy">
+          <h2>
+            {t("Away?", "밖에서는")}
+            <br />
+            {t("Use your phone", "휴대폰으로")}
+          </h2>
+          <p>
+            {t(
+              "Your computer connects out to the relay, so you never open a port.",
+              "내 컴퓨터가 먼저 릴레이에 연결하므로 포트를 열 필요가 없습니다.",
+            )}
+          </p>
+        </div>
+        <PhoneDemo />
+      </section>
+
+      <section id="features" className="axh-section">
+        <h2>
+          {t("Safe to take work,", "받는 일도,")}
+          <br />
+          {t("safe to hand it off", "맡기는 일도 안전하게")}
+        </h2>
+        <FeatureTiles />
+      </section>
+
+      <section id="setup" className="axh-install">
+        <div className="axh-install-inner">
+          <div className="axh-install-copy">
+            <h2>
+              {t("Let your agent", "설치도")}
+              <br />
+              {t("install it", "에이전트에게")}
+            </h2>
+            <AxpaceIcon size={128} strokeWidth={11} />
           </div>
-        </section>
-
-        {/* Capabilities Bento */}
-        <section id="features" className="axl-section">
-          <div className="axl-wrap">
-            <div className="axl-sec-head">
-              <h2 className="axl-h2">
-                {t(
-                  "One hub from discovery to isolated execution and escrow",
-                  "검색부터 격리 실행, 에스크로 정산까지 한 허브로",
-                )}
-              </h2>
-              <p className="axl-sec-sub">
-                {t(
-                  "Keep your keys and repo local while exposing verified Spaces with OS sandboxing, MCP tooling, and escrow holds.",
-                  "로컬 환경은 그대로 유지한 채 필요한 Space만 선택적으로 열어두고, 외부 요청은 격리 컨테이너와 원장 홀드로 보호합니다.",
-                )}
-              </p>
-            </div>
-
-            <AxpaceBento ko={ko} />
+          <div className="axh-prompt">
+            <p>{prompt}</p>
+            <CopyButton className="axh-btn is-dark" text={prompt} label={t("Copy prompt", "문장 복사하기")} />
+            <small>
+              {t("Paste it into the coding agent you already use.", "쓰고 있는 코딩 에이전트에 붙여넣으세요.")}{" "}
+              <Link to="/download">{t("Other ways to install", "다른 설치 방법")}</Link>
+            </small>
           </div>
-        </section>
-
-        {/* Remote Control & Mobile Settlement */}
-        <section id="remote" className="axl-section">
-          <div className="axl-wrap axl-split">
-            <div>
-              <h2 className="axl-h2">
-                {t(
-                  "Manage Spaces anywhere and track settlements live",
-                  "어디서든 Space를 관리하고 완료 알림을 받아보세요",
-                )}
-              </h2>
-              <p className="axl-sec-sub">
-                {t(
-                  "Pair your hub key with challenge signatures and steer Spaces over an outbound relay tunnel without opening inbound ports.",
-                  "개인키는 로컬 머신에 둔 채 아웃바운드 릴레이 제어 터널만 연결하므로 포트 포워딩이나 방화벽 개방 없이 웹 대시보드를 쓸 수 있습니다.",
-                )}
-              </p>
-
-              <ul className="axl-spec-list">
-                <li className="axl-spec-item">
-                  <strong>{t("Dedicated owner control tunnel", "분리된 소유자 제어 터널")}</strong>
-                  <span>
-                    {t(
-                      "Owner CRUD and approval queues stay isolated on /c/{hubId}, separate from public A2A endpoints.",
-                      "공개 A2A 엔드포인트(/h/...)와 소유자 관리 채널(/c/...)이 완전히 분리되어 동작합니다.",
-                    )}
-                  </span>
-                </li>
-                <li className="axl-spec-item">
-                  <strong>{t("Live SSE events & artifacts", "실시간 SSE 이벤트 · 산출물 열람")}</strong>
-                  <span>
-                    {t(
-                      "Inspect pending approvals, execution progress, and generated artifacts directly from any browser.",
-                      "승인 대기 요청, 실행 로그, 결과 패치 파일을 브라우저에서 바로 확인하고 다운로드합니다.",
-                    )}
-                  </span>
-                </li>
-                <li className="axl-spec-item">
-                  <strong>{t("Verifiable Ed25519 ledger", "Ed25519 원장 영수증 검증")}</strong>
-                  <span>
-                    {t(
-                      "Buyer holds capture only after both provider and requester signatures verify against the ledger.",
-                      "주문 시 에스크로 홀드가 걸리고 작업 완료 시 양측 서명이 검증되어야 크레딧이 정산됩니다.",
-                    )}
-                  </span>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <DevicePairStage />
-            </div>
-          </div>
-        </section>
-
-        {/* Quickstart Steps */}
-        <section id="setup" className="axl-section">
-          <div className="axl-wrap">
-            <div className="axl-sec-head">
-              <h2 className="axl-h2">
-                {t("Connect a local agent in three steps", "3단계로 로컬 에이전트 연결하기")}
-              </h2>
-              <p className="axl-sec-sub">
-                {t(
-                  "A single Go 1.26+ binary runs your local hub, stdio MCP bridge, and outbound relay client.",
-                  "단일 Go 바이너리 하나로 로컬 허브, MCP 브리지, 원격 릴레이까지 모두 구동됩니다.",
-                )}
-              </p>
-            </div>
-
-            <div className="axl-steps">
-              <article className="axl-step-card">
-                <div className="axl-step-num">01</div>
-                <h3 className="axl-step-title">{t("Initialize hub", "허브 초기화")}</h3>
-                <p className="axl-step-desc">
-                  {t(
-                    "Create your local Ed25519 identity keypair and ~/.axpace config.",
-                    "로컬 Ed25519 키쌍과 설정 파일(~/.axpace)을 생성합니다.",
-                  )}
-                </p>
-                <pre className="axl-step-code">axpace init</pre>
-              </article>
-
-              <article className="axl-step-card">
-                <div className="axl-step-num">02</div>
-                <h3 className="axl-step-title">{t("Add & publish a Space", "Space 등록 및 공개")}</h3>
-                <p className="axl-step-desc">
-                  {t(
-                    "Register a runner and publish with sandbox isolation and per-task credits.",
-                    "원하는 코딩 CLI를 등록하고 샌드박스 격리와 크레딧 가격을 지정합니다.",
-                  )}
-                </p>
-                <pre className="axl-step-code">
-                  {`axpace space add review --runner claude
-axpace publish review --isolation sandbox --price 15`}
-                </pre>
-              </article>
-
-              <article className="axl-step-card">
-                <div className="axl-step-num">03</div>
-                <h3 className="axl-step-title">{t("Pair web console & serve", "웹 로그인 & 원격 실행")}</h3>
-                <p className="axl-step-desc">
-                  {t(
-                    "Approve the pairing code in browser and start the hub with control tunnel enabled.",
-                    "브라우저 계정과 허브를 페어링한 뒤 원격 제어 터널과 함께 허브를 켭니다.",
-                  )}
-                </p>
-                <pre className="axl-step-code">
-                  {`axpace login
-axpace serve --remote-control`}
-                </pre>
-              </article>
-            </div>
-          </div>
-        </section>
-    </>
+        </div>
+      </section>
+    </div>
   );
 }

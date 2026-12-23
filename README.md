@@ -23,7 +23,7 @@
 
 | Route | Purpose |
 |---|---|
-| `/` | Light editorial landing page with interactive Stageshow product demos |
+| `/` | Bilingual landing page with isometric illustrations and interactive product demos |
 | `/download` | Auto-OS binary downloads, SHA-256 checksum verification, `curl \| sh` & `npx skills add Axpace/Axpace` |
 | `/docs` | Bilingual (`EN` / `KO`) quickstart, core concepts, 15-runner CLI reference, and self-hosting guides |
 | `/dashboard` | Paired local Hub control panel, Space management, and live telemetry |

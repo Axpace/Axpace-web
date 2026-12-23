@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { AxpaceIcon } from "./AxpaceIcon";
@@ -11,10 +11,22 @@ export function Layout({ children }: { children?: ReactNode }) {
   const location = useLocation();
   const isHome = location.pathname === "/";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMobileMenuOpen(false);
+      menuButton.current?.focus();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
 
   const navClass = ({ isActive }: { isActive: boolean }) => (isActive ? "is-active" : undefined);
 
@@ -48,29 +60,35 @@ export function Layout({ children }: { children?: ReactNode }) {
             <button
               type="button"
               onClick={toggleLocale}
-              className="axl-lang"
+              className="axl-lang axl-desktop-only"
               aria-label={t("Switch language to Korean", "영어로 전환")}
             >
               {ko ? "KO" : "EN"}
             </button>
-            <Link to="/dashboard" className="axl-btn-primary">
+            <Link to="/dashboard" className="axl-btn-primary axl-desktop-only">
               {t("Open Dashboard", "대시보드 열기")}
             </Link>
             <button
+              ref={menuButton}
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               className="axl-mobile-toggle"
-              aria-label={t("Toggle navigation menu", "메뉴 열기")}
+              aria-label={mobileMenuOpen ? t("Close menu", "메뉴 닫기") : t("Open menu", "메뉴 열기")}
+              aria-controls="axl-mobile-menu"
               aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
 
         {mobileMenuOpen && (
-          <nav className="axl-mobile-nav" aria-label="Mobile Primary">
-            <div className="axl-wrap axl-mobile-nav-inner">
+          <div id="axl-mobile-menu" className="axl-mobile-menu">
+            <nav
+              className="axl-wrap axl-mobile-nav"
+              aria-label="Mobile Primary"
+              onClick={() => setMobileMenuOpen(false)}
+            >
               <a href={isHome ? "#features" : "/#features"}>{t("Capabilities", "핵심 기능")}</a>
               <a href={isHome ? "#remote" : "/#remote"}>{t("Remote Control", "원격 제어")}</a>
               <NavLink to="/download" className={navClass}>
@@ -85,8 +103,16 @@ export function Layout({ children }: { children?: ReactNode }) {
               <a href="https://github.com/Axpace/Axpace" target="_blank" rel="noopener noreferrer">
                 GitHub
               </a>
+            </nav>
+            <div className="axl-wrap axl-mobile-actions">
+              <button type="button" onClick={toggleLocale} className="axl-btn-secondary">
+                {t("한국어로 보기", "View in English")}
+              </button>
+              <Link to="/dashboard" className="axl-btn-primary" onClick={() => setMobileMenuOpen(false)}>
+                {t("Open Dashboard", "대시보드 열기")}
+              </Link>
             </div>
-          </nav>
+          </div>
         )}
       </header>
 

@@ -20,7 +20,7 @@ This repository hosts the official web application for **axpace.app**, built wit
 
 ### Pages & Routes
 
-- `/` — Landing page (`src/pages/LandingPage.tsx`, `src/pages/LandingPage.css`, marketing shell `src/components/Layout.tsx`)
+- `/` — Landing page (`src/pages/LandingPage.tsx`, isometric illustrations and demos in `src/landing/`, marketing shell `src/components/Layout.tsx` styled by `src/pages/LandingPage.css`)
 - `/docs`, `/docs/:slug` — Documentation guides (`src/pages/DocsPage.tsx`, `src/data/docs.ts`)
 - `/dashboard` — Dedicated dashboard console (`src/components/DashboardLayout.tsx`):
   - `/dashboard` — Paired/local hub control panel (`src/pages/DashboardPage.tsx`, `src/components/HubControlPanel.tsx`)

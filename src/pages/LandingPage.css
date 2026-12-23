@@ -76,40 +76,60 @@
   display: none;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  border: 1px solid var(--rule);
-  background: var(--surface);
+  width: 44px;
+  height: 44px;
+  margin-right: -11px;
+  border: 0;
+  background: none;
   color: var(--ink);
   cursor: pointer;
 }
 
-.axl-mobile-nav {
+/* Fills the screen below the header. Absolute, not fixed: the header's backdrop-filter contains it. */
+.axl-mobile-menu {
   display: none;
-  border-top: 1px solid var(--rule);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: calc(100dvh - 64px);
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--surface);
 }
 
-.axl-mobile-nav-inner {
+.axl-mobile-nav {
   display: grid;
-  gap: 2px;
-  padding: 10px 0 14px;
+  padding: 8px 0 24px;
 }
 
 .axl-mobile-nav a {
-  padding: 8px 6px;
-  border-radius: 8px;
-  font-size: 14px;
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 17px;
   font-weight: 500;
-  color: var(--ink-2);
+  color: var(--ink);
 }
 
-.axl-mobile-nav a:hover,
 .axl-mobile-nav a.is-active {
-  background: var(--well);
-  color: var(--ink);
+  color: var(--cobalt);
   font-weight: 600;
+}
+
+.axl-mobile-actions {
+  margin-top: auto;
+  padding: 16px 0 max(20px, env(safe-area-inset-bottom));
+  display: grid;
+  gap: 10px;
+}
+
+.axl-mobile-actions .axl-btn-primary,
+.axl-mobile-actions .axl-btn-secondary {
+  height: 50px;
+  font-size: 16px;
 }
 
 .axl-actions {
@@ -404,7 +424,8 @@
   }
 }
 
-@media (max-width: 780px) {
+/* Below this width the full English header no longer fits. */
+@media (max-width: 900px) {
   .axl-nav {
     display: none;
   }
@@ -413,10 +434,24 @@
     display: inline-flex;
   }
 
-  .axl-mobile-nav {
-    display: block;
+  .axl-actions .axl-desktop-only {
+    display: none;
   }
 
+  .axl-mobile-menu {
+    display: flex;
+  }
+
+  body:has(.axl-mobile-menu) {
+    overflow: hidden;
+  }
+
+  .axl-header:has(.axl-mobile-menu) {
+    background: var(--surface);
+  }
+}
+
+@media (max-width: 780px) {
   .axl-hero {
     padding: 40px 0 28px;
   }
