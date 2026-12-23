@@ -1,174 +1,113 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { useEffect, useState, type ReactNode } from "react";
+import { Menu, X } from "lucide-react";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { AxpaceIcon } from "./AxpaceIcon";
 import { useLocale } from "../context/LocaleContext";
-import { useTheme } from "../context/ThemeContext";
+import "../pages/LandingPage.css";
 
 export function Layout({ children }: { children?: ReactNode }) {
   const { locale, toggleLocale, t } = useLocale();
-  const { theme, toggleTheme } = useTheme();
-  const footerRef = useRef<HTMLElement>(null);
-  const [footerVisible, setFooterVisible] = useState(false);
+  const ko = locale === "ko";
+  const location = useLocation();
+  const isHome = location.pathname === "/";
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const el = footerRef.current;
-    if (!el) return;
-    if (!("IntersectionObserver" in window)) {
-      setFooterVisible(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setFooterVisible(true);
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.2 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+    setMobileMenuOpen(false);
+  }, [location.pathname, location.hash]);
 
   const navClass = ({ isActive }: { isActive: boolean }) => (isActive ? "is-active" : undefined);
 
   return (
-    <div className="min-h-[100dvh] flex flex-col">
-      <header className="ax-site-header">
-        <div className="ax-wide-inset ax-header-inner">
-          <Link to="/" className="ax-brand-mark" aria-label="Axpace Home">
-            <AxpaceIcon size={22} withBackground />
+    <div className="axl-root flex flex-col">
+      <header className="axl-header">
+        <div className="axl-wrap axl-header-inner">
+          <Link to="/" className="axl-brand" aria-label="Axpace Home">
+            <AxpaceIcon size={24} withBackground />
+            <span>Axpace</span>
           </Link>
 
-          <nav className="ax-header-nav" aria-label="Primary">
-            <NavLink to="/docs" className={navClass}>
-              {t("Docs", "문서")}
-            </NavLink>
+          <nav className="axl-nav" aria-label="Primary">
+            <a href={isHome ? "#features" : "/#features"}>{t("Capabilities", "핵심 기능")}</a>
+            <a href={isHome ? "#remote" : "/#remote"}>{t("Remote Control", "원격 제어")}</a>
             <NavLink to="/download" className={navClass}>
               {t("Download", "다운로드")}
+            </NavLink>
+            <NavLink to="/docs" className={navClass}>
+              {t("Docs", "문서")}
             </NavLink>
             <NavLink to="/pricing" className={navClass}>
               {t("Pricing", "가격표")}
             </NavLink>
-            <a href="/#features">{t("Features", "기능")}</a>
-            <a href="/#remote">{t("Remote", "원격 제어")}</a>
-            <a href="/#setup">{t("Quickstart", "설치 가이드")}</a>
             <a href="https://github.com/Axpace/Axpace" target="_blank" rel="noopener noreferrer">
               GitHub
             </a>
           </nav>
 
-          <div className="ax-header-controls">
-            <Link
-              to="/dashboard"
-              className="rounded-md bg-[var(--ink-primary)] px-3 py-1.5 text-xs font-medium text-[var(--ink-inverse)] hover:opacity-90 transition-opacity whitespace-nowrap"
-            >
-              {t("Dashboard", "대시보드")}
-            </Link>
-
+          <div className="axl-actions">
             <button
               type="button"
               onClick={toggleLocale}
-              className="ax-lang-btn"
+              className="axl-lang"
               aria-label={t("Switch language to Korean", "영어로 전환")}
             >
-              {locale === "ko" ? "KO" : "EN"}
+              {ko ? "KO" : "EN"}
             </button>
-
+            <Link to="/dashboard" className="axl-btn-primary">
+              {t("Open Dashboard", "대시보드 열기")}
+            </Link>
             <button
               type="button"
-              role="switch"
-              aria-checked={theme === "light"}
-              aria-label={t("Toggle color theme", "테마 전환")}
-              onClick={toggleTheme}
-              className="ax-theme-toggle"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              className="axl-mobile-toggle"
+              aria-label={t("Toggle navigation menu", "메뉴 열기")}
+              aria-expanded={mobileMenuOpen}
             >
-              <span className="ax-theme-toggle-knob" />
+              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
+
+        {mobileMenuOpen && (
+          <nav className="axl-mobile-nav" aria-label="Mobile Primary">
+            <div className="axl-wrap axl-mobile-nav-inner">
+              <a href={isHome ? "#features" : "/#features"}>{t("Capabilities", "핵심 기능")}</a>
+              <a href={isHome ? "#remote" : "/#remote"}>{t("Remote Control", "원격 제어")}</a>
+              <NavLink to="/download" className={navClass}>
+                {t("Download", "다운로드")}
+              </NavLink>
+              <NavLink to="/docs" className={navClass}>
+                {t("Docs", "문서")}
+              </NavLink>
+              <NavLink to="/pricing" className={navClass}>
+                {t("Pricing", "가격표")}
+              </NavLink>
+              <a href="https://github.com/Axpace/Axpace" target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+            </div>
+          </nav>
+        )}
       </header>
 
       <main className="flex-1">{children ?? <Outlet />}</main>
 
-      <footer
-        ref={footerRef}
-        className={`ax-site-footer ${footerVisible ? "is-visible" : ""}`}
-      >
-        <div className="ax-wide-inset">
-          <div className="ax-footer-wordmark-row">
-            <AxpaceIcon
-              size={110}
-              strokeWidth={10}
-              className="ax-footer-wordmark-mark"
-            />
-            <span className="ax-footer-wordmark-text">Axpace</span>
-            <span className="ax-footer-watermark" aria-hidden="true">
-              AXPACE
-            </span>
+      <footer className="axl-footer">
+        <div className="axl-wrap axl-footer-inner">
+          <div className="axl-footer-brand">
+            <AxpaceIcon size={18} strokeWidth={20} />
+            <span>Axpace · Apache 2.0</span>
           </div>
-
-          <div className="ax-footer-columns">
-            <div className="ax-footer-spacer" aria-hidden="true" />
-
-            <div>
-              <h3 className="ax-footer-col-heading">{t("Documentation", "문서")}</h3>
-              <ul className="ax-footer-links">
-                <li>
-                  <Link to="/docs">{t("Docs", "문서")}</Link>
-                </li>
-                <li>
-                  <Link to="/docs/self-hosting">{t("Self-hosting", "자체 호스팅")}</Link>
-                </li>
-                <li>
-                  <Link to="/ext/credits/v1">/ext/credits/v1</Link>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="ax-footer-col-heading">{t("Network", "네트워크")}</h3>
-              <ul className="ax-footer-links">
-                <li>
-                  <Link to="/dashboard/directory">{t("Directory", "디렉터리")}</Link>
-                </li>
-                <li>
-                  <Link to="/dashboard">{t("Dashboard", "대시보드")}</Link>
-                </li>
-                <li>
-                  <Link to="/download">{t("Download", "다운로드")}</Link>
-                </li>
-                <li>
-                  <Link to="/pricing">{t("Pricing", "가격표")}</Link>
-                </li>
-                <li>
-                  <a href="https://github.com/Axpace/Axpace" target="_blank" rel="noopener noreferrer">
-                    Apache 2.0
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="ax-footer-col-heading">{t("Connect", "커뮤니티")}</h3>
-              <ul className="ax-footer-links">
-                <li>
-                  <a href="https://github.com/Axpace/Axpace" target="_blank" rel="noopener noreferrer">
-                    GitHub
-                  </a>
-                </li>
-                <li>
-                  <a href="https://github.com/Axpace/Axpace/issues" target="_blank" rel="noopener noreferrer">
-                    Issues
-                  </a>
-                </li>
-              </ul>
-            </div>
+          <div className="axl-footer-links">
+            <Link to="/dashboard">{t("Dashboard", "대시보드")}</Link>
+            <Link to="/download">{t("Download", "다운로드")}</Link>
+            <Link to="/docs">{t("Docs", "문서")}</Link>
+            <Link to="/pricing">{t("Pricing", "크레딧 가격표")}</Link>
+            <Link to="/ext/credits/v1">/ext/credits/v1</Link>
+            <a href="https://github.com/Axpace/Axpace" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
           </div>
-
-          <p className="ax-footer-copyright">Copyright © 2026 Axpace. All rights reserved.</p>
         </div>
       </footer>
     </div>

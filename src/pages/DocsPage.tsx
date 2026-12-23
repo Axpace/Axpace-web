@@ -1,5 +1,5 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { BookOpen, CaretLeft, CaretRight } from "@phosphor-icons/react";
+import { BookOpen, ChevronLeft, ChevronRight, Download } from "lucide-react";
 import { CodeBlock } from "../components/CodeBlock";
 import { useLocale } from "../context/LocaleContext";
 import { DOC_GUIDES } from "../data/docs";
@@ -7,7 +7,8 @@ import { DOC_GUIDES } from "../data/docs";
 export function DocsPage() {
   const { slug } = useParams<{ slug?: string }>();
   const navigate = useNavigate();
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
+  const ko = locale === "ko";
 
   const activeIndex = Math.max(
     0,
@@ -18,17 +19,20 @@ export function DocsPage() {
   const nextGuide = activeIndex < DOC_GUIDES.length - 1 ? DOC_GUIDES[activeIndex + 1] : null;
 
   return (
-    <div className="ax-container py-10 md:py-14">
+    <div className="axl-wrap py-10 md:py-14">
       {/* Mobile guide selector */}
       <div className="lg:hidden mb-6 space-y-2">
-        <label htmlFor="mobile-doc-select" className="block text-xs font-medium text-[var(--ink-muted)]">
+        <label
+          htmlFor="mobile-doc-select"
+          className="block font-mono text-[11.5px] font-semibold uppercase tracking-wide text-[var(--ink-2)]"
+        >
           {t("Documentation Guide", "문서 목차")}
         </label>
         <select
           id="mobile-doc-select"
           value={activeGuide.slug}
           onChange={(e) => navigate(`/docs/${e.target.value}`)}
-          className="w-full rounded-md border border-[var(--line)] bg-[var(--bg-terminal)] px-3 py-2 text-sm text-[var(--ink-primary)]"
+          className="w-full rounded-xl border border-[var(--rule)] bg-[var(--surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--ink)]"
         >
           {DOC_GUIDES.map((guide) => (
             <option key={guide.slug} value={guide.slug}>
@@ -40,22 +44,26 @@ export function DocsPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Sidebar */}
-        <aside className="hidden lg:block lg:col-span-3 sticky top-12 space-y-4">
-          <div className="flex items-center gap-2 text-xs font-mono text-[var(--ink-dim)] px-2">
-            <BookOpen className="h-4 w-4 text-[var(--ink-primary)]" weight="bold" />
+        <aside className="hidden lg:block lg:col-span-3 sticky top-24 space-y-5">
+          <div className="flex items-center gap-2 font-mono text-[11.5px] font-semibold uppercase tracking-wide text-[var(--ink-2)] px-2">
+            <BookOpen size={14} className="text-[var(--cobalt)]" />
             <span>{t("Documentation", "문서 가이드")}</span>
           </div>
-          <nav className="space-y-1 border-l border-[var(--line)]" aria-label="Documentation sections">
+
+          <nav
+            className="space-y-1 border-l border-[var(--rule)]"
+            aria-label="Documentation sections"
+          >
             {DOC_GUIDES.map((guide) => {
               const isCurrent = guide.slug === activeGuide.slug;
               return (
                 <Link
                   key={guide.slug}
                   to={`/docs/${guide.slug}`}
-                  className={`block -ml-px border-l-2 pl-3.5 pr-2 py-2 text-sm transition-colors ${
+                  className={`block -ml-px border-l-2 pl-3.5 pr-2 py-2 text-[13.5px] transition-colors ${
                     isCurrent
-                      ? "border-[var(--ink-primary)] text-[var(--ink-primary)] font-semibold"
-                      : "border-transparent text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:border-[var(--line-hover)]"
+                      ? "border-[var(--cobalt)] text-[var(--cobalt)] font-semibold bg-[var(--cobalt-soft)]/50 rounded-r-lg"
+                      : "border-transparent text-[var(--ink-2)] hover:text-[var(--ink)] hover:border-[var(--rule-strong)]"
                   }`}
                 >
                   {t(guide.titleEn, guide.titleKo)}
@@ -64,42 +72,50 @@ export function DocsPage() {
             })}
           </nav>
 
-          <div className="rounded-lg border border-[var(--line)] bg-[var(--bg-card)] p-3.5 space-y-2">
-            <div className="text-xs font-semibold text-[var(--ink-primary)]">
+          <div className="rounded-xl border border-[var(--rule)] bg-[var(--surface)] p-4 space-y-2">
+            <div className="text-xs font-semibold text-[var(--ink)]">
               {t("Credits Extension URI", "크레딧 확장 URI")}
             </div>
             <Link
               to="/ext/credits/v1"
-              className="block font-mono text-[11px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:underline break-all"
+              className="block font-mono text-[11px] text-[var(--cobalt)] hover:underline truncate"
+              title="https://axpace.app/ext/credits/v1"
             >
-              https://axpace.app/ext/credits/v1
+              axpace.app/ext/credits/v1
             </Link>
           </div>
+
+          <Link
+            to="/download"
+            className="flex items-center justify-between rounded-xl border border-[var(--rule)] bg-[var(--surface)] hover:border-[var(--rule-strong)] px-4 py-3 text-xs font-semibold text-[var(--ink)] transition-colors"
+          >
+            <span>{t("Download CLI v0.1.0", "CLI v0.1.0 다운로드")}</span>
+            <Download size={14} className="text-[var(--cobalt)]" />
+          </Link>
         </aside>
 
-        {/* Main Content */}
-        <article className="lg:col-span-7 rounded-lg border border-[var(--line)] bg-[var(--bg-card)] p-6 sm:p-8 space-y-10">
-          <header className="border-b border-[var(--line)] pb-6 space-y-2.5">
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--ink-primary)]">
+        {/* Main Editorial Article */}
+        <article className="lg:col-span-7 rounded-2xl border border-[var(--rule)] bg-[var(--surface)] p-6 sm:p-9 space-y-10 shadow-[0_1px_2px_rgba(16,19,26,0.03)]">
+          <header className="border-b border-[var(--rule)] pb-6 space-y-3">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--rule)] bg-[var(--paper)] px-3 py-1 font-mono text-[11px] font-medium text-[var(--ink-2)]">
+              <span>docs / {activeGuide.slug}</span>
+            </div>
+            <h1 className="text-2xl sm:text-[32px] font-bold tracking-[-0.03em] leading-[1.16] text-[var(--ink)]">
               {t(activeGuide.titleEn, activeGuide.titleKo)}
             </h1>
-            <p className="text-sm sm:text-base text-[var(--ink-muted)] leading-relaxed">
+            <p className="text-[15px] text-[var(--ink-2)] leading-relaxed break-keep">
               {t(activeGuide.summaryEn, activeGuide.summaryKo)}
             </p>
           </header>
 
           <div className="space-y-10">
             {activeGuide.sections.map((section) => {
-              const paragraphs =
-                t("__en__", "__ko__") === "__ko__"
-                  ? section.paragraphsKo
-                  : section.paragraphsEn;
-              const bullets =
-                t("__en__", "__ko__") === "__ko__" ? section.bulletsKo : section.bulletsEn;
+              const paragraphs = ko ? section.paragraphsKo : section.paragraphsEn;
+              const bullets = ko ? section.bulletsKo : section.bulletsEn;
 
               return (
-                <section key={section.id} id={section.id} className="scroll-mt-16 space-y-4">
-                  <h2 className="text-lg sm:text-xl font-semibold text-[var(--ink-primary)]">
+                <section key={section.id} id={section.id} className="scroll-mt-24 space-y-4">
+                  <h2 className="text-lg sm:text-[20px] font-bold tracking-[-0.02em] text-[var(--ink)]">
                     {t(section.headingEn, section.headingKo)}
                   </h2>
 
@@ -107,7 +123,7 @@ export function DocsPage() {
                     {paragraphs.map((p, idx) => (
                       <p
                         key={idx}
-                        className="text-sm sm:text-[15px] text-[var(--ink-muted)] leading-relaxed max-w-[70ch]"
+                        className="text-[14.5px] sm:text-[15px] text-[var(--ink-2)] leading-[1.7] max-w-[68ch] break-keep"
                       >
                         {p}
                       </p>
@@ -115,11 +131,11 @@ export function DocsPage() {
                   </div>
 
                   {bullets && bullets.length > 0 && (
-                    <ul className="space-y-2 rounded-md border border-[var(--line)] bg-[var(--bg-terminal)] p-4">
+                    <ul className="space-y-2 rounded-xl border border-[var(--rule)] bg-[var(--paper)] p-4 m-0 list-none">
                       {bullets.map((item, idx) => (
                         <li
                           key={idx}
-                          className="text-xs sm:text-sm text-[var(--ink-primary)] font-mono leading-relaxed"
+                          className="text-xs sm:text-[13px] text-[var(--ink)] font-mono leading-relaxed break-keep"
                         >
                           {item}
                         </li>
@@ -133,13 +149,13 @@ export function DocsPage() {
             })}
           </div>
 
-          <footer className="pt-6 border-t border-[var(--line)] flex items-center justify-between gap-4">
+          <footer className="pt-6 border-t border-[var(--rule)] flex items-center justify-between gap-4">
             {prevGuide ? (
               <Link
                 to={`/docs/${prevGuide.slug}`}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--line)] bg-[var(--bg-terminal)] hover:border-[var(--line-hover)] px-3 py-2 text-xs font-medium text-[var(--ink-primary)]"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--rule)] bg-[var(--paper)] hover:border-[var(--rule-strong)] px-3.5 py-2.5 text-xs font-semibold text-[var(--ink)] transition-colors"
               >
-                <CaretLeft className="h-3.5 w-3.5" weight="bold" />
+                <ChevronLeft size={14} className="text-[var(--ink-2)]" />
                 <span>{t(prevGuide.titleEn, prevGuide.titleKo)}</span>
               </Link>
             ) : (
@@ -149,10 +165,10 @@ export function DocsPage() {
             {nextGuide ? (
               <Link
                 to={`/docs/${nextGuide.slug}`}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--line)] bg-[var(--bg-terminal)] hover:border-[var(--line-hover)] px-3 py-2 text-xs font-medium text-[var(--ink-primary)]"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--rule)] bg-[var(--paper)] hover:border-[var(--rule-strong)] px-3.5 py-2.5 text-xs font-semibold text-[var(--ink)] transition-colors"
               >
                 <span>{t(nextGuide.titleEn, nextGuide.titleKo)}</span>
-                <CaretRight className="h-3.5 w-3.5" weight="bold" />
+                <ChevronRight size={14} className="text-[var(--ink-2)]" />
               </Link>
             ) : (
               <span />
@@ -161,16 +177,16 @@ export function DocsPage() {
         </article>
 
         {/* Right On-this-page TOC */}
-        <aside className="hidden xl:block xl:col-span-2 sticky top-12 space-y-3">
-          <div className="text-xs font-mono text-[var(--ink-dim)]">
+        <aside className="hidden xl:block xl:col-span-2 sticky top-24 space-y-3">
+          <div className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[var(--ink-3)]">
             {t("On this page", "이 페이지 목차")}
           </div>
-          <ul className="space-y-2 border-l border-[var(--line)] pl-3">
+          <ul className="space-y-2.5 border-l border-[var(--rule)] pl-3.5 m-0 list-none">
             {activeGuide.sections.map((section) => (
               <li key={section.id}>
                 <a
                   href={`#${section.id}`}
-                  className="block text-xs text-[var(--ink-muted)] hover:text-[var(--ink-primary)] leading-snug"
+                  className="block text-[12.5px] text-[var(--ink-2)] hover:text-[var(--cobalt)] leading-snug transition-colors"
                 >
                   {t(section.headingEn, section.headingKo)}
                 </a>

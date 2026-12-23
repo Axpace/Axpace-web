@@ -1,45 +1,4 @@
-html.axd-page-active,
-html.axd-page-active body {
-  background-color: #f8f9fb;
-  color: #10131a;
-  color-scheme: light;
-}
-
 .axd-shell {
-  --paper: #f8f9fb;
-  --surface: #ffffff;
-  --well: #eef0f4;
-  --ink: #10131a;
-  --ink-2: #565e6e;
-  --ink-3: #868e9e;
-  --rule: #dfe3ea;
-  --cobalt: #1e4fd6;
-  --cobalt-soft: #e8effd;
-  --emerald: #0f8a5f;
-  --emerald-soft: #e6f5ee;
-  --obsidian: #12151e;
-
-  --font-display:
-    "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Inter Variable", "Inter",
-    "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono:
-    "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  /* Override legacy variables inside the daylight dashboard shell */
-  --bg-page: #f8f9fb;
-  --bg-terminal: #eef0f4;
-  --bg-card: #ffffff;
-  --bg-badge: #eef0f4;
-  --ink-primary: #10131a;
-  --ink-inverse: #ffffff;
-  --ink-pure: #10131a;
-  --ink-muted: #565e6e;
-  --ink-dim: #565e6e;
-  --ink-faint: #868e9e;
-  --line: #dfe3ea;
-  --line-hover: #c5ccd8;
-  --track-bg: #dfe3ea;
-
   display: grid;
   grid-template-columns: 244px minmax(0, 1fr);
   min-height: 100dvh;

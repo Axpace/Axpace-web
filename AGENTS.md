@@ -45,7 +45,7 @@ This repository hosts the official web application for **axpace.app**, built wit
 ## Key Files & Conventions
 
 - `src/components/AxpaceIcon.tsx` & `public/axpace-icon.svg` / `public/favicon.svg` — Canonical triangle + isometric cube brand icon. Reuse `AxpaceIcon` / `AxpaceSvgNested` rather than drawing custom brand marks.
-- `src/context/ThemeContext.tsx` & `src/index.css` — Dark theme (`#111112`) is default; light theme (`#f5f5f6`) uses `[data-theme="light"]`. Style components using CSS custom properties (`--bg-page`, `--bg-terminal`, `--bg-card`, `--ink-primary`, `--ink-muted`, `--line`, etc.) so both themes stay consistent.
+- `src/index.css` & `src/pages/LandingPage.css` & `src/styles/dashboard.css` — Unified light editorial theme (`#f8f9fb` paper, `#ffffff` surface, `#eef0f4` well, `#10131a` ink, `#565e6e` ink-2, `#dfe3ea` rule, `#1e4fd6` cobalt, `#0f8a5f` emerald, `#12151e` obsidian for terminal/code blocks). Style components using these CSS custom properties so all pages stay visually consistent.
 - `src/context/LocaleContext.tsx` — Bilingual `EN` / `KO` support (`t(en, ko)`). Keep user-facing strings localized in both languages.
 - `src/context/DirectoryContext.tsx` — Manages `baseUrl`, `dataSourceMode` (`auto` | `live` | `demo`), connection probing, and API telemetry traces.
 - Fonts: Self-hosted `@fontsource-variable/inter` and `@fontsource-variable/jetbrains-mono` (do not add external Google Fonts `<link>` tags).

@@ -1,25 +1,16 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { AxpaceIcon } from "../components/AxpaceIcon";
 import { useLocale } from "../context/LocaleContext";
 import { AxpaceBento } from "../stageshow/landing/AxpaceBento";
 import { DevicePairStage } from "../stageshow/landing/DevicePairStage";
 import { HeroWorkspaceStage } from "../stageshow/landing/HeroWorkspaceStage";
-import "./LandingPage.css";
 
 const INSTALL_CMD = "curl -fsSL https://axpace.app/install.sh | sh";
 
 export function LandingPage() {
-  const { locale, toggleLocale, t } = useLocale();
+  const { locale, t } = useLocale();
   const ko = locale === "ko";
   const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    document.documentElement.classList.add("axl-page-active");
-    return () => {
-      document.documentElement.classList.remove("axl-page-active");
-    };
-  }, []);
 
   const copyInstall = () => {
     navigator.clipboard?.writeText(INSTALL_CMD).catch(() => {});
@@ -28,43 +19,7 @@ export function LandingPage() {
   };
 
   return (
-    <div className="axl-root">
-      <header className="axl-header">
-        <div className="axl-wrap axl-header-inner">
-          <Link to="/" className="axl-brand" aria-label="Axpace Home">
-            <AxpaceIcon size={24} withBackground />
-            <span>Axpace</span>
-          </Link>
-
-          <nav className="axl-nav" aria-label="Primary">
-            <a href="#features">{t("Capabilities", "핵심 기능")}</a>
-            <a href="#remote">{t("Remote Control", "원격 제어")}</a>
-            <a href="#setup">{t("Quickstart", "설치 가이드")}</a>
-            <Link to="/download">{t("Download", "다운로드")}</Link>
-            <Link to="/docs">{t("Docs", "문서")}</Link>
-            <Link to="/pricing">{t("Pricing", "가격표")}</Link>
-            <a href="https://github.com/Axpace/Axpace" target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-          </nav>
-
-          <div className="axl-actions">
-            <button
-              type="button"
-              onClick={toggleLocale}
-              className="axl-lang"
-              aria-label={t("Switch language to Korean", "영어로 전환")}
-            >
-              {ko ? "KO" : "EN"}
-            </button>
-            <Link to="/dashboard" className="axl-btn-primary">
-              {t("Open Dashboard", "대시보드 열기")}
-            </Link>
-          </div>
-        </div>
-      </header>
-
-      <main>
+    <>
         {/* Hero */}
         <section className="axl-hero">
           <div className="axl-wrap">
@@ -240,26 +195,6 @@ axpace serve --remote-control`}
             </div>
           </div>
         </section>
-      </main>
-
-      <footer className="axl-footer">
-        <div className="axl-wrap axl-footer-inner">
-          <div className="axl-footer-brand">
-            <AxpaceIcon size={18} strokeWidth={20} />
-            <span>Axpace · Apache 2.0</span>
-          </div>
-          <div className="axl-footer-links">
-            <Link to="/dashboard">{t("Dashboard", "대시보드")}</Link>
-            <Link to="/download">{t("Download", "다운로드")}</Link>
-            <Link to="/docs">{t("Docs", "문서")}</Link>
-            <Link to="/pricing">{t("Pricing", "크레딧 가격표")}</Link>
-            <Link to="/ext/credits/v1">/ext/credits/v1</Link>
-            <a href="https://github.com/Axpace/Axpace" target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-          </div>
-        </div>
-      </footer>
-    </div>
+    </>
   );
 }

@@ -61,13 +61,6 @@ export function DashboardLayout() {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
-    document.documentElement.classList.add("axd-page-active");
-    return () => {
-      document.documentElement.classList.remove("axd-page-active");
-    };
-  }, []);
-
-  useEffect(() => {
     setDrawerOpen(false);
   }, [location.pathname]);
 

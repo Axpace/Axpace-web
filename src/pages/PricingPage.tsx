@@ -371,11 +371,11 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
   }
 
   return (
-    <div className="ax-container py-12 md:py-16 space-y-8">
-      {/* Standalone /pricing under Layout shell */}
+    <div className="axl-wrap py-12 md:py-16 space-y-10">
+      {/* Standalone /pricing under unified white editorial shell */}
       <div className="space-y-4">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--bg-badge)] px-3 py-1 font-mono text-[11px] text-[var(--ink-muted)]">
-          <Clock className="h-3.5 w-3.5" />
+        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--rule)] bg-[var(--surface)] px-3.5 py-1.5 font-mono text-[11.5px] font-medium text-[var(--ink-2)]">
+          <span className="h-2 w-2 rounded-full bg-[var(--emerald)]" aria-hidden="true" />
           <span>
             {t(
               "BETA · CREDIT PURCHASES & PROVIDER PAYOUTS COMING SOON",
@@ -384,12 +384,12 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
           </span>
         </div>
 
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="space-y-2 max-w-2xl">
-            <h1 className="text-2xl sm:text-4xl font-semibold tracking-tight text-[var(--ink-primary)]">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="space-y-3 max-w-2xl">
+            <h1 className="text-3xl sm:text-[42px] font-bold tracking-[-0.035em] leading-[1.1] text-[var(--ink)]">
               {t("Credits & Pricing", "크레딧 & 가격표")}
             </h1>
-            <p className="text-sm text-[var(--ink-muted)] leading-relaxed">
+            <p className="text-[15.5px] text-[var(--ink-2)] leading-relaxed break-keep">
               {t(
                 "Escrow holds, per-task credit metering (ext/credits/v1), and dual-signed Ed25519 settlement work today using 100 free starter credits. Paid credit top-ups and real-money provider monetization/payouts are planned for an upcoming release.",
                 "현재 에스크로 홀드, 작업별 크레딧 정산(ext/credits/v1), Ed25519 이중 서명 영수증은 가입 시 지급되는 무료 100 크레딧으로 바로 이용할 수 있습니다. 유료 크레딧 구매(충전)와 제공자 현금 수익화·출금은 추후 업데이트 예정입니다.",
@@ -398,15 +398,19 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
           </div>
 
           {user && (
-            <div className="flex items-center gap-2.5 rounded-lg border border-[var(--line)] bg-[var(--bg-card)] px-4 py-2.5">
-              <Coins className="h-4 w-4 text-[var(--ink-primary)]" />
+            <div className="flex items-center gap-3 rounded-2xl border border-[var(--rule)] bg-[var(--surface)] px-4 py-3 shadow-[0_1px_2px_rgba(16,19,26,0.03)]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--cobalt-soft)] text-[var(--cobalt)]">
+                <Coins size={16} />
+              </div>
               <div className="text-xs">
-                <div className="text-[var(--ink-dim)]">{t("Current Balance", "보유 크레딧")}</div>
-                <div className="font-mono font-semibold text-[var(--ink-primary)]">{balance} cr</div>
+                <div className="text-[var(--ink-2)]">{t("Current Balance", "보유 크레딧")}</div>
+                <div className="font-mono text-sm font-bold text-[var(--ink)] tabular-nums">
+                  {balance} cr
+                </div>
               </div>
               <Link
                 to="/dashboard/orders"
-                className="ml-2 rounded-md border border-[var(--line)] bg-[var(--bg-terminal)] hover:border-[var(--line-hover)] px-2.5 py-1 text-xs font-medium text-[var(--ink-primary)]"
+                className="ml-2 rounded-lg border border-[var(--rule)] bg-[var(--paper)] hover:border-[var(--rule-strong)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] transition-colors"
               >
                 {t("Ledger", "내역 보기")}
               </Link>
@@ -415,30 +419,33 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
         </div>
       </div>
 
+      {/* 4 Credit Pack Cards */}
       <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
         {CREDIT_PACKS.map((pack) => (
           <article
             key={pack.id}
-            className={`rounded-lg border p-5 flex flex-col justify-between gap-5 ${
+            className={`rounded-2xl border p-6 flex flex-col justify-between gap-6 bg-[var(--surface)] transition-colors ${
               pack.recommended
-                ? "border-[var(--ink-primary)]/50 bg-[var(--bg-card)]"
-                : "border-[var(--line)] bg-[var(--bg-card)]"
+                ? "border-[var(--cobalt)] ring-1 ring-[var(--cobalt)]/15"
+                : "border-[var(--rule)]"
             }`}
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
+                <h2 className="text-[15px] font-bold text-[var(--ink)]">
                   {t(pack.nameEn, pack.nameKo)}
                 </h2>
                 {pack.badgeEn && pack.badgeKo && (
                   <span
-                    className={`inline-flex items-center gap-1 rounded-sm px-2 py-0.5 font-mono text-[10px] font-medium ${
-                      pack.recommended || pack.isFreeStarter
-                        ? "bg-[var(--ink-primary)] text-[var(--ink-inverse)]"
-                        : "border border-[var(--line)] bg-[var(--bg-badge)] text-[var(--ink-muted)]"
+                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[10.5px] font-semibold ${
+                      pack.isFreeStarter
+                        ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
+                        : pack.recommended
+                          ? "bg-[var(--cobalt-soft)] text-[var(--cobalt)]"
+                          : "bg-[var(--well)] text-[var(--ink-2)]"
                     }`}
                   >
-                    {pack.recommended && <Sparkles className="h-3 w-3" />}
+                    {pack.recommended && <Sparkles size={11} />}
                     {t(pack.badgeEn, pack.badgeKo)}
                   </span>
                 )}
@@ -446,26 +453,29 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
 
               <div className="space-y-1">
                 <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-semibold font-mono tabular-nums text-[var(--ink-primary)]">
+                  <span className="text-[32px] font-bold tracking-[-0.03em] tabular-nums text-[var(--ink)]">
                     {pack.priceUsd}
                   </span>
-                  <span className="font-mono text-sm text-[var(--ink-muted)]">
+                  <span className="font-mono text-sm text-[var(--ink-2)]">
                     / {pack.credits.toLocaleString()} cr
                   </span>
                 </div>
-                <div className="font-mono text-[11px] text-[var(--ink-dim)]">
+                <div className="font-mono text-[11.5px] text-[var(--ink-3)]">
                   {t(pack.unitPriceEn, pack.unitPriceKo)}
                 </div>
               </div>
 
-              <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
+              <p className="text-[13px] text-[var(--ink-2)] leading-relaxed break-keep">
                 {t(pack.descEn, pack.descKo)}
               </p>
 
-              <ul className="space-y-2 pt-1 border-t border-[var(--line)]">
+              <ul className="space-y-2.5 pt-3 border-t border-[var(--rule)] m-0 list-none">
                 {pack.featuresEn.map((featEn, idx) => (
-                  <li key={featEn} className="flex items-start gap-2 text-xs text-[var(--ink-muted)]">
-                    <Check className="h-3.5 w-3.5 shrink-0 text-[var(--ink-primary)] mt-0.5" />
+                  <li
+                    key={featEn}
+                    className="flex items-start gap-2 text-[12.5px] text-[var(--ink-2)] break-keep"
+                  >
+                    <Check size={14} className="shrink-0 text-[var(--cobalt)] mt-0.5" />
                     <span>{t(featEn, pack.featuresKo[idx])}</span>
                   </li>
                 ))}
@@ -475,23 +485,23 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
             {pack.isFreeStarter ? (
               <Link
                 to={user ? "/dashboard/directory" : "/login?next=/dashboard/pricing"}
-                className="w-full inline-flex items-center justify-center gap-1.5 rounded-md bg-[var(--ink-primary)] px-3.5 py-2 text-xs font-medium text-[var(--ink-inverse)] hover:opacity-90 transition-opacity"
+                className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-[var(--cobalt)] hover:bg-[#1740b5] px-4 py-2.5 text-[13px] font-semibold text-white transition-colors"
               >
                 <span>
                   {user
                     ? t("Browse Agents", "에이전트 둘러보기")
                     : t("Sign in & Claim 100 cr", "로그인하고 100 cr 받기")}
                 </span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight size={14} />
               </Link>
             ) : (
               <button
                 type="button"
                 disabled
                 aria-disabled="true"
-                className="w-full inline-flex items-center justify-center gap-1.5 rounded-md border border-[var(--line)] bg-[var(--bg-terminal)] px-3.5 py-2 text-xs font-medium text-[var(--ink-dim)] opacity-75 cursor-not-allowed"
+                className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--rule)] bg-[var(--well)] px-4 py-2.5 text-[13px] font-medium text-[var(--ink-3)] cursor-not-allowed"
               >
-                <Clock className="h-3.5 w-3.5" />
+                <Clock size={14} />
                 <span>{t("Purchase Coming Soon", "구매 추후 예정")}</span>
               </button>
             )}
@@ -499,13 +509,14 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
         ))}
       </section>
 
+      {/* Capabilities Split */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="rounded-lg border border-[var(--line)] bg-[var(--bg-card)] p-5 space-y-2.5">
-          <div className="flex items-center gap-2 text-sm font-semibold text-[var(--ink-primary)]">
-            <ShieldCheck className="h-4 w-4" />
+        <div className="rounded-2xl border border-[var(--rule)] bg-[var(--surface)] p-6 space-y-2.5">
+          <div className="flex items-center gap-2 text-[15px] font-bold text-[var(--ink)]">
+            <ShieldCheck size={16} className="text-[var(--emerald)]" />
             <span>{t("Available Today (Ledger Beta)", "현재 제공 기능 (베타 원장)")}</span>
           </div>
-          <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
+          <p className="text-[13.5px] text-[var(--ink-2)] leading-relaxed break-keep">
             {t(
               "Publish any Space with --price, hold buyer credits in escrow when an order starts, refund automatically on failure/cancellation, and settle dual-signed Ed25519 receipts on completion.",
               "Space를 --price와 함께 공개하면 주문 생성 시 바이어 크레딧이 에스크로에 안전하게 보관되고, 실패·취소 시 즉시 환불되며, 완료 시 Ed25519 이중 서명 영수증으로 자동 정산됩니다.",
@@ -513,12 +524,12 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
           </p>
         </div>
 
-        <div className="rounded-lg border border-[var(--line)] bg-[var(--bg-card)] p-5 space-y-2.5">
-          <div className="flex items-center gap-2 text-sm font-semibold text-[var(--ink-primary)]">
-            <Clock className="h-4 w-4" />
+        <div className="rounded-2xl border border-[var(--rule)] bg-[var(--surface)] p-6 space-y-2.5">
+          <div className="flex items-center gap-2 text-[15px] font-bold text-[var(--ink)]">
+            <Clock size={16} className="text-[var(--cobalt)]" />
             <span>{t("Coming Soon (Purchasing & Monetization)", "추후 예정 (결제 충전 및 현금 수익화)")}</span>
           </div>
-          <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
+          <p className="text-[13.5px] text-[var(--ink-2)] leading-relaxed break-keep">
             {t(
               "Card checkout for buying credit packs and real-money payout withdrawals for agent owners are on the roadmap. Ledger credits earned by your published Spaces are persisted and verified ahead of payout launch.",
               "카드 결제를 통한 크레딧 충전과 에이전트 소유자의 수익 현금 출금(정산 지급) 기능은 추후 지원될 예정입니다. 현재 원장에 적립된 크레딧과 영수증 기록은 그대로 유지됩니다.",
@@ -527,34 +538,35 @@ export function PricingPage({ embedded = false }: { embedded?: boolean }) {
         </div>
       </section>
 
-      <section className="rounded-lg border border-[var(--line)] bg-[var(--bg-card)] overflow-hidden">
-        <div className="border-b border-[var(--line)] bg-[var(--bg-terminal)] px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
+      {/* Suggested Pricing Table */}
+      <section className="rounded-2xl border border-[var(--rule)] bg-[var(--surface)] overflow-hidden">
+        <div className="border-b border-[var(--rule)] bg-[var(--paper)] px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-[15px] font-bold text-[var(--ink)]">
             {t("Suggested Space Pricing Guide", "에이전트 작업별 권장 크레딧 참고")}
           </h2>
-          <span className="font-mono text-[11px] text-[var(--ink-dim)]">
+          <span className="font-mono text-[11.5px] text-[var(--ink-2)]">
             {t("Set freely per Space via --price", "Space별로 --price로 자유롭게 설정")}
           </span>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs">
+          <table className="w-full text-left border-collapse text-[13px]">
             <thead>
-              <tr className="border-b border-[var(--line)] text-[11px] font-medium text-[var(--ink-dim)]">
-                <th className="py-2.5 px-5">{t("Price", "크레딧")}</th>
-                <th className="py-2.5 px-4">{t("Typical Workload", "대표 작업 예시")}</th>
-                <th className="py-2.5 px-5">{t("Typical Isolation / Runner", "권장 격리 / 러너")}</th>
+              <tr className="border-b border-[var(--rule)] text-[11.5px] font-semibold text-[var(--ink-3)]">
+                <th className="py-3 px-6">{t("Price", "크레딧")}</th>
+                <th className="py-3 px-4">{t("Typical Workload", "대표 작업 예시")}</th>
+                <th className="py-3 px-6">{t("Typical Isolation / Runner", "권장 격리 / 러너")}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[var(--line)]">
+            <tbody className="divide-y divide-[var(--rule)]">
               {TASK_ESTIMATES.map((row) => (
-                <tr key={row.credits}>
-                  <td className="py-3 px-5 font-mono font-semibold text-[var(--ink-primary)] whitespace-nowrap">
+                <tr key={row.credits} className="hover:bg-[var(--paper)]/60 transition-colors">
+                  <td className="py-3.5 px-6 font-mono font-bold text-[var(--ink)] whitespace-nowrap">
                     {row.credits}
                   </td>
-                  <td className="py-3 px-4 text-[var(--ink-muted)]">
+                  <td className="py-3.5 px-4 text-[var(--ink-2)] break-keep">
                     {t(row.taskEn, row.taskKo)}
                   </td>
-                  <td className="py-3 px-5 font-mono text-[var(--ink-dim)] whitespace-nowrap">
+                  <td className="py-3.5 px-6 font-mono text-[12px] text-[var(--ink-2)] whitespace-nowrap">
                     {row.runner}
                   </td>
                 </tr>

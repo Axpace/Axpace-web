@@ -1,29 +1,4 @@
-html.axl-page-active,
-html.axl-page-active body {
-  background-color: #f8f9fb;
-  color: #10131a;
-  color-scheme: light;
-}
-
 .axl-root {
-  --paper: #f8f9fb;
-  --surface: #ffffff;
-  --well: #eef0f4;
-  --ink: #10131a;
-  --ink-2: #565e6e;
-  --ink-3: #868e9e;
-  --rule: #dfe3ea;
-  --cobalt: #1e4fd6;
-  --cobalt-soft: #e8effd;
-  --emerald: #0f8a5f;
-  --emerald-soft: #e6f5ee;
-  --obsidian: #12151e;
-
-  --font-display:
-    "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Inter Variable", "Inter",
-    "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-
   min-height: 100dvh;
   background-color: var(--paper);
   color: var(--ink);
@@ -90,6 +65,51 @@ html.axl-page-active body {
 
 .axl-nav a:hover {
   color: var(--ink);
+}
+
+.axl-nav a.is-active {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.axl-mobile-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.axl-mobile-nav {
+  display: none;
+  border-top: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.axl-mobile-nav-inner {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0 14px;
+}
+
+.axl-mobile-nav a {
+  padding: 8px 6px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.axl-mobile-nav a:hover,
+.axl-mobile-nav a.is-active {
+  background: var(--well);
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .axl-actions {
@@ -387,6 +407,14 @@ html.axl-page-active body {
 @media (max-width: 780px) {
   .axl-nav {
     display: none;
+  }
+
+  .axl-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .axl-mobile-nav {
+    display: block;
   }
 
   .axl-hero {
