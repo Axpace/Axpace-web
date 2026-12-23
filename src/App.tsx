@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { DashboardLayout } from "./components/DashboardLayout";
 import { Layout } from "./components/Layout";
+import { RouteSeo } from "./components/RouteSeo";
 import { DirectoryProvider } from "./context/DirectoryContext";
 import { LocaleProvider } from "./context/LocaleContext";
 import { PlatformProvider } from "./context/PlatformContext";
@@ -24,6 +25,7 @@ export function App() {
         <DirectoryProvider>
           <PlatformProvider>
             <BrowserRouter>
+              <RouteSeo />
               <Routes>
                 <Route path="/" element={<LandingPage />} />
                 <Route path="/download" element={<DownloadPage />} />

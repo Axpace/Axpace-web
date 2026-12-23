@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /activate
+Disallow: /dashboard/orders
+Disallow: /dashboard/telemetry
+
+Sitemap: https://axpace.app/sitemap.xml
