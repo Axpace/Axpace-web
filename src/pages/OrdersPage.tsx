@@ -43,7 +43,26 @@ function downloadBase64Artifact(art: OrderArtifact) {
 
 export function OrdersPage() {
   const { t } = useLocale();
-  const { platformUrl, sessionToken, user, balance, providers, refreshSession } = usePlatform();
+  const {
+    platformUrl,
+    sessionToken,
+    user,
+    balance,
+    freeBalance,
+    paidBalance,
+    pairedHubs,
+    providers,
+    refreshSession,
+  } = usePlatform();
+
+  const ownedHubIds = useMemo(() => {
+    const s = new Set<string>();
+    if (user?.buyerHubId) s.add(user.buyerHubId);
+    for (const h of pairedHubs) {
+      if (h.hubId) s.add(h.hubId);
+    }
+    return s;
+  }, [user, pairedHubs]);
 
   const [orders, setOrders] = useState<OutsourcingOrder[]>([]);
   const [history, setHistory] = useState<CreditTransfer[]>([]);
@@ -206,12 +225,18 @@ export function OrdersPage() {
               <div style={{ fontSize: 12, color: "rgba(255,255,255,0.65)", fontFamily: "var(--font-mono)" }}>
                 {t("Buyer Identity:", "의뢰인 허브 ID:")} {user.buyerHubId}
               </div>
-              <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: 4 }}>
+              <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: 4, flexWrap: "wrap" }}>
                 <strong style={{ fontSize: 28, letterSpacing: "-0.03em", fontVariantNumeric: "tabular-nums" }}>
                   {balance} cr
                 </strong>
-                <span style={{ fontSize: 12.5, color: "rgba(255,255,255,0.7)" }}>
-                  {orders.length} {t("orders", "건의 외주 주문")}
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "rgba(255,255,255,0.7)" }}>
+                  {t(
+                    `Free: ${freeBalance} cr${paidBalance > 0 ? ` · Paid: ${paidBalance} cr` : ""}`,
+                    `무료: ${freeBalance} cr${paidBalance > 0 ? ` · 유료: ${paidBalance} cr` : ""}`,
+                  )}
+                </span>
+                <span style={{ fontSize: 12.5, color: "rgba(255,255,255,0.65)" }}>
+                  · {orders.length} {t("orders", "건의 외주 주문")}
                 </span>
               </div>
             </div>
@@ -219,7 +244,7 @@ export function OrdersPage() {
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
               <Link to="/dashboard/pricing" className="axd-btn axd-btn--sm axd-btn--dark-ghost">
                 <Coins size={12} />
-                <span>{t("Credit Pricing", "크레딧 가격표")}</span>
+                <span>{t("Community Credits", "크레딧 안내")}</span>
               </Link>
               {providers.dev && (
                 <button
@@ -258,12 +283,12 @@ export function OrdersPage() {
           >
             <span>
               {t(
-                "Paid credit top-ups and provider cash-out monetization are coming soon.",
-                "유료 크레딧 구매 및 제공자 현금 수익화·출금은 추후 예정입니다.",
+                "Share your own Space to earn free credits (+10 cr default), and spend them to use peer agents with automatic escrow protection.",
+                "내 Space를 공유해 무료 크레딧을 적립하고(기본 10 cr), 남의 에이전트 사용 시 에스크로 보호와 함께 크레딧을 사용하세요.",
               )}
             </span>
             <Link to="/dashboard/pricing" style={{ color: "#93c5fd", fontFamily: "var(--font-mono)" }}>
-              {t("View pricing →", "가격표 보기 →")}
+              {t("How credits work →", "크레딧 방식 보기 →")}
             </Link>
           </div>
         </div>
@@ -512,11 +537,22 @@ export function OrdersPage() {
               </div>
             ) : (
               history.map((tr) => {
-                const incoming = tr.toHub === user.buyerHubId;
+                const incoming = ownedHubIds.has(tr.toHub) && !ownedHubIds.has(tr.fromHub);
+                const freeAmt = tr.freeAmount ?? tr.amount;
+                const paidAmt = tr.paidAmount ?? 0;
+                const breakdown =
+                  freeAmt > 0 && paidAmt > 0
+                    ? t(`free ${freeAmt} + paid ${paidAmt}`, `무료 ${freeAmt} + 유료 ${paidAmt}`)
+                    : paidAmt > 0
+                      ? t(`paid ${paidAmt}`, `유료 ${paidAmt}`)
+                      : t(`free ${freeAmt}`, `무료 ${freeAmt}`);
                 return (
                   <div key={tr.id} className="axd-queue-item" style={{ padding: "12px 18px", gap: 5 }}>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontFamily: "var(--font-mono)" }}>
-                      <span className="axd-pill">{tr.kind}</span>
+                      <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                        <span className="axd-pill">{tr.kind}</span>
+                        <span style={{ fontSize: 11, color: "var(--ink-2)" }}>{breakdown}</span>
+                      </div>
                       <strong
                         style={{
                           fontSize: 13,

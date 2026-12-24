@@ -5,6 +5,8 @@ import {
   devLogin,
   getMe,
   getOAuthUrl,
+  getPlatformCreditHistory,
+  getPlatformCredits,
   PlatformApiError,
   rateOrder,
 } from "./platformClient";
@@ -38,6 +40,8 @@ describe("platformClient", () => {
           JSON.stringify({
             user: { id: "usr_1", provider: "dev", buyerHubId: "hub:1234" },
             balance: 100,
+            freeBalance: 100,
+            paidBalance: 0,
             pairedHubs: [],
           }),
           { status: 200 },
@@ -51,6 +55,8 @@ describe("platformClient", () => {
 
     const me = await getMe("http://127.0.0.1:7800", loginRes.token);
     expect(me.balance).toBe(100);
+    expect(me.freeBalance).toBe(100);
+    expect(me.paidBalance).toBe(0);
     expect(mockFetch).toHaveBeenNthCalledWith(
       2,
       "http://127.0.0.1:7800/api/auth/me",
@@ -112,5 +118,53 @@ describe("platformClient", () => {
       status: 402,
       message: "insufficient balance",
     } satisfies Partial<PlatformApiError>);
+  });
+
+  it("parses free/paid credit balances and transfer breakdowns", async () => {
+    const mockFetch = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            hubId: "hub:1234",
+            balance: 120,
+            freeBalance: 95,
+            paidBalance: 25,
+            updatedAt: "2026-12-24T00:00:00Z",
+          }),
+          { status: 200 },
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify([
+            {
+              id: 1,
+              taskId: "task-1",
+              fromHub: "hub:1234",
+              toHub: "hub:5678",
+              amount: 15,
+              freeAmount: 10,
+              paidAmount: 5,
+              kind: "settle",
+              note: "review",
+              at: "2026-12-24T00:00:00Z",
+            },
+          ]),
+          { status: 200 },
+        ),
+      );
+
+    globalThis.fetch = mockFetch as unknown as typeof fetch;
+
+    const bal = await getPlatformCredits("http://127.0.0.1:7800", "tok");
+    expect(bal.balance).toBe(120);
+    expect(bal.freeBalance).toBe(95);
+    expect(bal.paidBalance).toBe(25);
+
+    const hist = await getPlatformCreditHistory("http://127.0.0.1:7800", "tok");
+    expect(hist).toHaveLength(1);
+    expect(hist[0].freeAmount).toBe(10);
+    expect(hist[0].paidAmount).toBe(5);
   });
 });

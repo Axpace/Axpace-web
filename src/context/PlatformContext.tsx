@@ -32,6 +32,8 @@ interface PlatformContextValue {
   setLocalHubConfig: (url: string, token: string) => void;
   user: PlatformUser | null;
   balance: number;
+  freeBalance: number;
+  paidBalance: number;
   pairedHubs: PairedHub[];
   providers: AuthProviders;
   platformOnline: boolean;
@@ -91,6 +93,8 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
 
   const [user, setUser] = useState<PlatformUser | null>(null);
   const [balance, setBalance] = useState<number>(0);
+  const [freeBalance, setFreeBalance] = useState<number>(0);
+  const [paidBalance, setPaidBalance] = useState<number>(0);
   const [pairedHubs, setPairedHubs] = useState<PairedHub[]>([]);
   const [providers, setProviders] = useState<AuthProviders>({
     github: false,
@@ -144,6 +148,8 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
       setProviders({ github: false, google: false, dev: false });
       setUser(null);
       setBalance(0);
+      setFreeBalance(0);
+      setPaidBalance(0);
       setPairedHubs([]);
       setLoading(false);
       return;
@@ -153,10 +159,14 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
       const me = await getMe(platformUrl, sessionToken);
       setUser(me.user);
       setBalance(me.balance);
+      setFreeBalance(me.freeBalance ?? me.balance);
+      setPaidBalance(me.paidBalance ?? 0);
       setPairedHubs(me.pairedHubs ?? []);
     } catch {
       setUser(null);
       setBalance(0);
+      setFreeBalance(0);
+      setPaidBalance(0);
       setPairedHubs([]);
     } finally {
       setLoading(false);
@@ -176,6 +186,8 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
       if (me) {
         setUser(me.user);
         setBalance(me.balance);
+        setFreeBalance(me.freeBalance ?? me.balance);
+        setPaidBalance(me.paidBalance ?? 0);
         setPairedHubs(me.pairedHubs ?? []);
       }
     },
@@ -191,6 +203,8 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
     setSessionToken(null);
     setUser(null);
     setBalance(0);
+    setFreeBalance(0);
+    setPaidBalance(0);
     setPairedHubs([]);
   }, [platformUrl, sessionToken, setSessionToken]);
 
@@ -209,6 +223,8 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
         setLocalHubConfig,
         user,
         balance,
+        freeBalance,
+        paidBalance,
         pairedHubs,
         providers,
         platformOnline,

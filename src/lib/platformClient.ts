@@ -33,6 +33,8 @@ export interface PairedHub {
 export interface MeResponse {
   user: PlatformUser;
   balance: number;
+  freeBalance?: number;
+  paidBalance?: number;
   pairedHubs: PairedHub[];
 }
 
@@ -86,7 +88,10 @@ export interface CreateOrderInput {
 
 export interface CreditBalance {
   hubId: string;
+  accountId?: string;
   balance: number;
+  freeBalance?: number;
+  paidBalance?: number;
   updatedAt: string;
 }
 
@@ -96,6 +101,8 @@ export interface CreditTransfer {
   fromHub: string;
   toHub: string;
   amount: number;
+  freeAmount?: number;
+  paidAmount?: number;
   kind: string;
   note?: string;
   at: string;

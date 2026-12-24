@@ -49,7 +49,7 @@ export function Layout({ children }: { children?: ReactNode }) {
               {t("Docs", "문서")}
             </NavLink>
             <NavLink to="/pricing" className={navClass}>
-              {t("Pricing", "가격표")}
+              {t("Credits", "크레딧")}
             </NavLink>
             <a href="https://github.com/Axpace/Axpace" target="_blank" rel="noopener noreferrer">
               GitHub
@@ -98,7 +98,7 @@ export function Layout({ children }: { children?: ReactNode }) {
                 {t("Docs", "문서")}
               </NavLink>
               <NavLink to="/pricing" className={navClass}>
-                {t("Pricing", "가격표")}
+                {t("Credits", "크레딧")}
               </NavLink>
               <a href="https://github.com/Axpace/Axpace" target="_blank" rel="noopener noreferrer">
                 GitHub
@@ -128,7 +128,7 @@ export function Layout({ children }: { children?: ReactNode }) {
             <Link to="/dashboard">{t("Dashboard", "대시보드")}</Link>
             <Link to="/download">{t("Download", "다운로드")}</Link>
             <Link to="/docs">{t("Docs", "문서")}</Link>
-            <Link to="/pricing">{t("Pricing", "크레딧 가격표")}</Link>
+            <Link to="/pricing">{t("Credits", "크레딧 안내")}</Link>
             <Link to="/ext/credits/v1">/ext/credits/v1</Link>
             <a href="https://github.com/Axpace/Axpace" target="_blank" rel="noopener noreferrer">
               GitHub

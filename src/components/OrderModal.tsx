@@ -17,7 +17,7 @@ interface OrderModalProps {
 
 export function OrderModal({ hit, onClose, onCreated }: OrderModalProps) {
   const { t } = useLocale();
-  const { platformUrl, sessionToken, user, balance, refreshSession } = usePlatform();
+  const { platformUrl, sessionToken, user, balance, freeBalance, paidBalance, refreshSession } = usePlatform();
 
   const [prompt, setPrompt] = useState("");
   const [files, setFiles] = useState<OrderFileInput[]>([]);
@@ -131,6 +131,14 @@ export function OrderModal({ hit, onClose, onCreated }: OrderModalProps) {
               <div style={{ fontFamily: "var(--font-mono)", fontWeight: 700, marginTop: 2 }}>
                 {user ? `${balance} cr` : "-"}
               </div>
+              {user && (
+                <div style={{ fontFamily: "var(--font-mono)", fontSize: 10.5, color: "var(--ink-2)", marginTop: 2 }}>
+                  {t(
+                    `Free ${freeBalance}${paidBalance > 0 ? ` · Paid ${paidBalance}` : ""}`,
+                    `무료 ${freeBalance}${paidBalance > 0 ? ` · 유료 ${paidBalance}` : ""}`,
+                  )}
+                </div>
+              )}
             </div>
           </div>
 
@@ -207,11 +215,11 @@ export function OrderModal({ hit, onClose, onCreated }: OrderModalProps) {
                 <div className="axd-pill axd-pill--amber" style={{ height: "auto", padding: "7px 10px" }}>
                   <span>
                     {t(
-                      "Insufficient credits for this order. Paid credit top-ups are coming soon — ",
-                      "보유 크레딧이 부족합니다. 유료 크레딧 구매는 추후 예정입니다 — ",
+                      "Insufficient credits for this request. Publish your own Space to earn free credits — ",
+                      "보유 크레딧이 부족합니다. 내 Space를 공유해 무료 크레딧을 적립해 보세요 — ",
                     )}
                     <Link to="/dashboard/pricing" onClick={onClose} style={{ textDecoration: "underline", color: "inherit" }}>
-                      {t("view pricing & starter grants", "크레딧 가격표 보기")}
+                      {t("how credits work", "크레딧 안내 보기")}
                     </Link>
                   </span>
                 </div>
