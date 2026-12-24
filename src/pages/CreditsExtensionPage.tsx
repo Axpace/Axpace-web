@@ -54,8 +54,8 @@ export function CreditsExtensionPage() {
             </p>
             <p className="rounded-xl border border-[var(--rule)] bg-[var(--paper)] px-3.5 py-2.5 font-mono text-[12px] text-[var(--ink-2)]">
               {t(
-                "Status: Ledger escrow & Ed25519 receipt settlement are live in beta; paid credit purchases & provider cash-out monetization are coming soon.",
-                "상태: 원장 에스크로 및 Ed25519 영수증 정산은 베타로 동작 중이며, 유료 크레딧 구매와 제공자 현금 수익화 출금은 추후 예정입니다.",
+                "Status: Free community credits, CLI & web escrow holds, separate free/paid ledger accounting, and Ed25519 receipt settlement are live.",
+                "상태: 무료 커뮤니티 크레딧 상호 교환, CLI·웹 에스크로 홀드, 무료/유료 잔액 분리 추적, Ed25519 영수증 정산이 동작 중입니다.",
               )}
             </p>
           </header>

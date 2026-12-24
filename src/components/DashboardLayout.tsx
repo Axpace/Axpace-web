@@ -42,8 +42,8 @@ const DASHBOARD_NAV: DashboardNavItem[] = [
   },
   {
     to: "/dashboard/pricing",
-    en: "Credits & Pricing",
-    ko: "크레딧 · 가격",
+    en: "Credits",
+    ko: "크레딧",
     icon: <Coins size={16} />,
   },
   {
@@ -56,7 +56,7 @@ const DASHBOARD_NAV: DashboardNavItem[] = [
 
 export function DashboardLayout() {
   const { locale, toggleLocale, t } = useLocale();
-  const { user, balance, pairedHubs, logout } = usePlatform();
+  const { user, balance, freeBalance, paidBalance, pairedHubs, logout } = usePlatform();
   const location = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -85,10 +85,10 @@ export function DashboardLayout() {
     }
     if (location.pathname.startsWith("/dashboard/pricing")) {
       return {
-        title: t("Credits & Pricing", "크레딧 · 가격표"),
+        title: t("Community Credits", "무료 크레딧"),
         sub: t(
-          "ext/credits/v1 ledger packs and upcoming payout schedule",
-          "ext/credits/v1 원장 크레딧 팩 및 수익화 안내",
+          "Share your Space to earn free credits · spend to delegate tasks",
+          "내 Space 공유로 무료 크레딧 적립 · 남의 에이전트 사용 시 소모",
         ),
       };
     }
@@ -235,6 +235,10 @@ export function DashboardLayout() {
                 to="/dashboard/orders"
                 className="axd-btn axd-btn--sm"
                 style={{ fontFamily: "var(--font-mono)" }}
+                title={t(
+                  `Free: ${freeBalance} cr${paidBalance > 0 ? ` · Paid: ${paidBalance} cr` : ""}`,
+                  `무료: ${freeBalance} cr${paidBalance > 0 ? ` · 유료: ${paidBalance} cr` : ""}`,
+                )}
               >
                 <Coins size={14} />
                 <span>{balance} cr</span>

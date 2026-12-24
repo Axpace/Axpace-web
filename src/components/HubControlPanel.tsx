@@ -46,6 +46,7 @@ import {
   type TaskArtifactSummary,
   type WorkItem,
 } from "../lib/hubClient";
+import type { CreditBalance } from "../lib/platformClient";
 
 const RUNNER_OPTIONS = [
   "claude",
@@ -125,7 +126,7 @@ export function HubControlPanel() {
   const [approvals, setApprovals] = useState<PendingApproval[]>([]);
   const [workItems, setWorkItems] = useState<WorkItem[]>([]);
   const [tasks, setTasks] = useState<HubTaskRecord[]>([]);
-  const [hubBalance, setHubBalance] = useState<number | null>(null);
+  const [hubCredit, setHubCredit] = useState<CreditBalance | null>(null);
   const [sseConnected, setSseConnected] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -143,7 +144,7 @@ export function HubControlPanel() {
   const [editingPublish, setEditingPublish] = useState<SpaceInfo | null>(null);
   const [pubSkill, setPubSkill] = useState("");
   const [pubTags, setPubTags] = useState("");
-  const [pubPrice, setPubPrice] = useState(0);
+  const [pubPrice, setPubPrice] = useState(10);
   const [pubApproval, setPubApproval] = useState("manual");
   const [pubIsolation, setPubIsolation] = useState("process");
   const [pubImage, setPubImage] = useState("");
@@ -160,7 +161,7 @@ export function HubControlPanel() {
       setApprovals([]);
       setWorkItems([]);
       setTasks([]);
-      setHubBalance(null);
+      setHubCredit(null);
       return;
     }
     if (target.mode === "local" && !target.token) {
@@ -188,8 +189,8 @@ export function HubControlPanel() {
       setWorkItems(wkList);
       setTasks(tkList);
       getHubCreditBalance(target)
-        .then((b) => setHubBalance(b.balance))
-        .catch(() => setHubBalance(null));
+        .then((b) => setHubCredit(b))
+        .catch(() => setHubCredit(null));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to connect to hub");
       setHubInfo(null);
@@ -249,7 +250,7 @@ export function HubControlPanel() {
     setEditingPublish(sp);
     setPubSkill(sp.publish?.skill ?? sp.description ?? "");
     setPubTags((sp.publish?.tags ?? []).join(", "));
-    setPubPrice(sp.publish?.price ?? 0);
+    setPubPrice(sp.publish ? sp.publish.price ?? 0 : 10);
     setPubApproval(sp.publish?.approval?.default ?? "manual");
     const defaultIso = NATIVE_RESTRICT_RUNNERS.has(sp.runner) ? "process" : "sandbox";
     setPubIsolation(sp.publish?.isolation?.mode ?? defaultIso);
@@ -400,10 +401,16 @@ export function HubControlPanel() {
             </div>
 
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-              {hubBalance !== null && (
-                <span className="axd-pill axd-pill--cobalt">
+              {hubCredit !== null && (
+                <span
+                  className="axd-pill axd-pill--cobalt"
+                  title={t(
+                    `Free: ${hubCredit.freeBalance ?? hubCredit.balance} cr / Paid: ${hubCredit.paidBalance ?? 0} cr`,
+                    `무료: ${hubCredit.freeBalance ?? hubCredit.balance} cr / 유료: ${hubCredit.paidBalance ?? 0} cr`,
+                  )}
+                >
                   <Coins size={11} />
-                  <span>{hubBalance} cr</span>
+                  <span>{hubCredit.balance} cr</span>
                 </span>
               )}
 
@@ -586,9 +593,16 @@ export function HubControlPanel() {
             <article className="axd-kpi-card">
               <span className="axd-kpi-label">{t("Hub Balance", "허브 잔액")}</span>
               <strong className="axd-kpi-val">
-                {hubBalance !== null ? `${hubBalance} cr` : "-"}
+                {hubCredit !== null ? `${hubCredit.balance} cr` : "-"}
               </strong>
-              <span className="axd-kpi-foot">{hubInfo.hubId}</span>
+              <span className="axd-kpi-foot">
+                {hubCredit !== null
+                  ? t(
+                      `Free ${hubCredit.freeBalance ?? hubCredit.balance} cr${(hubCredit.paidBalance ?? 0) > 0 ? ` · Paid ${hubCredit.paidBalance} cr` : ""}`,
+                      `무료 ${hubCredit.freeBalance ?? hubCredit.balance} cr${(hubCredit.paidBalance ?? 0) > 0 ? ` · 유료 ${hubCredit.paidBalance} cr` : ""}`,
+                    )
+                  : hubInfo.hubId}
+              </span>
             </article>
 
             <article className="axd-kpi-card">
@@ -1101,7 +1115,7 @@ export function HubControlPanel() {
 
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                   <div className="axd-field">
-                    <label>{t("Price (credits)", "요청당 가격 (크레딧)")}</label>
+                    <label>{t("Credits per task (0 = free)", "요청당 크레딧 (0 = 무료)")}</label>
                     <input
                       type="number"
                       min={0}
