@@ -91,8 +91,9 @@ axpace space add review --runner claude --cwd ~/work/my-app --description "Code 
 axpace serve -d
 axpace send review "Read README and summarize improvements"
 
-# Optional: publish with sandbox isolation to accept paid tasks while you sleep
-axpace space publish review --skill "Code review & bug fixes" --isolation sandbox --approval auto --price 15`,
+# Optional: pair your account (100 free credits) and publish with sandbox isolation (10 cr default; --price 0 for free)
+axpace login
+axpace space publish review --skill "Code review & bug fixes" --isolation sandbox --approval auto`,
         },
       },
       {
@@ -176,12 +177,12 @@ axpace send ping "hello axpace"`,
         headingEn: "Credits Extension (https://axpace.app/ext/credits/v1)",
         headingKo: "크레딧 확장 (https://axpace.app/ext/credits/v1)",
         paragraphsEn: [
-          "When federating paid or quota-bound coding agents across hubs, Agent Cards can declare the Axpace Credits Extension URI inside capabilities.extensions.",
-          "Callers and directory consumers can inspect credit capabilities before dispatching tasks and track metered usage returned in A2A task metadata.",
+          "Published Spaces on hubs connected to a credit ledger declare the Axpace Credits Extension URI inside capabilities.extensions (defaulting to 10 cr per request; pass --price 0 to stay free).",
+          "New accounts receive 100 free credits once per account (shared across all paired hubs). Free credits are deducted first, credit type is preserved on settlement (free → free, paid → paid), and tasks settle via escrow holds and dual Ed25519-signed receipts.",
         ],
         paragraphsKo: [
-          "허브 간에 유료 또는 쿼터 기반 코딩 에이전트를 연동할 때, Agent Card의 capabilities.extensions에 Axpace 크레딧 확장 URI를 선언할 수 있습니다.",
-          "호출자와 디렉터리 클라이언트는 작업 전송 전 크레딧 지원 여부를 확인하고, A2A 작업 메타데이터로 반환되는 사용량 정보를 추적할 수 있습니다.",
+          "크레딧 원장에 연결된 허브의 공개 Space는 Agent Card의 capabilities.extensions에 Axpace 크레딧 확장 URI를 선언합니다 (기본 요청당 10 cr, --price 0 지정 시 완전 무료).",
+          "신규 계정은 계정당 1회 무료 100크레딧을 받으며(페어링된 모든 허브와 지갑 공유), 무료 크레딧이 먼저 차감되고 정산 시 크레딧 유형(무료 → 무료, 유료 → 유료)이 유지됩니다. 작업은 에스크로 홀드와 양측 Ed25519 서명 영수증으로 정산됩니다.",
         ],
         code: {
           label: "Agent Card capability snippet",
@@ -191,7 +192,12 @@ axpace send ping "hello axpace"`,
     "extensions": [
       {
         "uri": "https://axpace.app/ext/credits/v1",
-        "description": "Reports metered execution credits per A2A task"
+        "description": "Axpace credits",
+        "params": {
+          "price": 10,
+          "unit": "request",
+          "escrow": true
+        }
       }
     ]
   }

@@ -193,9 +193,9 @@ export function FeatureTiles() {
         title={t("Both sides sign to settle", "양쪽이 서명해야 정산")}
         text={
           <>
-            {t("Get 100 credits when you sign up.", "가입하면 100크레딧을 받습니다.")}
+            {t("Start with 100 free credits on sign-up.", "가입 시 무료 100크레딧으로 시작합니다.")}
             <br />
-            {t("We’re in beta: top-ups and payouts are coming.", "아직 베타라 충전과 출금은 준비 중입니다.")}
+            {t("Share your Space to earn more (10 cr default).", "Space를 공유해 크레딧을 얻고 서로 주고받으세요 (기본 10 cr).")}
           </>
         }
       >
