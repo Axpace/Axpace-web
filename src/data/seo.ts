@@ -86,7 +86,7 @@ export const ROUTE_SEO: readonly RouteSeoMeta[] = [
     path: "/pricing",
     title: "Pricing & Credit Settlement — Axpace",
     description:
-      "Axpace is Apache 2.0 open source and free to run locally or self-host. Learn how per-task A2A credit pricing, escrow settlement, and future payouts work.",
+      "Axpace is Apache 2.0 open source and free to run locally or self-host. Start with 100 free credits, share Spaces to earn more (10 cr default), and settle tasks via escrow holds.",
     ogType: "website",
     prerenderHtml: true,
   },
@@ -121,7 +121,7 @@ export const ROUTE_SEO: readonly RouteSeoMeta[] = [
   {
     path: "/dashboard/pricing",
     title: "Credits & Billing — Axpace Dashboard",
-    description: "Inspect credit pricing, escrow settlement rules, and payout roadmap.",
+    description: "Inspect free community credit rules, escrow holds, and separate free/paid ledger accounting.",
     robots: "noindex, nofollow",
   },
   {
