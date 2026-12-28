@@ -182,6 +182,18 @@ export function LoginPage() {
               </button>
             </form>
           )}
+
+          <p className="m-0 pt-2 text-center text-[11.5px] leading-relaxed text-[var(--ink-3)] break-keep">
+            {t("By signing in, you agree to our ", "로그인 시 ")}
+            <Link to="/terms" className="text-[var(--ink-2)] underline hover:text-[var(--ink)]">
+              {t("Terms of Service", "이용약관")}
+            </Link>
+            {t(" and ", " 및 ")}
+            <Link to="/privacy" className="text-[var(--ink-2)] underline hover:text-[var(--ink)]">
+              {t("Privacy Policy", "개인정보 처리방침")}
+            </Link>
+            {t(".", "에 동의하게 됩니다.")}
+          </p>
         </div>
       </div>
     </div>

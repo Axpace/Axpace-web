@@ -129,6 +129,8 @@ export function Layout({ children }: { children?: ReactNode }) {
             <Link to="/download">{t("Download", "다운로드")}</Link>
             <Link to="/docs">{t("Docs", "문서")}</Link>
             <Link to="/pricing">{t("Credits", "크레딧 안내")}</Link>
+            <Link to="/privacy">{t("Privacy", "개인정보처리방침")}</Link>
+            <Link to="/terms">{t("Terms", "이용약관")}</Link>
             <Link to="/ext/credits/v1">/ext/credits/v1</Link>
             <a href="https://github.com/Axpace/Axpace" target="_blank" rel="noopener noreferrer">
               GitHub

@@ -26,11 +26,11 @@ export const ROUTE_SEO: readonly RouteSeoMeta[] = [
   },
   {
     path: "/download",
-    title: "Download Axpace v0.1.0 — CLI Binaries & Agent Skill",
+    title: "Download Axpace — CLI Binaries & Agent Skill",
     description:
       "Install Axpace via curl, npx skills add Axpace/Axpace, Go install, or prebuilt SHA-256 verified binaries for macOS, Linux, and Windows (arm64 / amd64).",
     image: `${SITE_ORIGIN}/og-download.png`,
-    imageAlt: "Download Axpace v0.1.0 CLI binaries and agent skill for macOS, Linux, and Windows",
+    imageAlt: "Download Axpace CLI binaries and agent skill for macOS, Linux, and Windows",
     ogType: "website",
     prerenderHtml: true,
   },
@@ -88,6 +88,22 @@ export const ROUTE_SEO: readonly RouteSeoMeta[] = [
     description:
       "Axpace is Apache 2.0 open source and free to run locally or self-host. Start with 100 free credits, share Spaces to earn more (10 cr default), and settle tasks via escrow holds.",
     ogType: "website",
+    prerenderHtml: true,
+  },
+  {
+    path: "/privacy",
+    title: "Privacy Policy — Axpace",
+    description:
+      "Privacy Policy for axpace.app and api.axpace.app covering GitHub/Google OAuth profiles, paired hub metadata, web outsourcing orders, and operational logs.",
+    ogType: "article",
+    prerenderHtml: true,
+  },
+  {
+    path: "/terms",
+    title: "Terms of Service — Axpace",
+    description:
+      "Terms of Service for axpace.app hosted services covering community free credits, escrow holds, published Space isolation responsibility, and acceptable use.",
+    ogType: "article",
     prerenderHtml: true,
   },
   {

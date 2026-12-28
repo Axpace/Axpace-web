@@ -16,6 +16,8 @@ import { LoginPage } from "./pages/LoginPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { OrdersPage } from "./pages/OrdersPage";
 import { PricingPage } from "./pages/PricingPage";
+import { PrivacyPage } from "./pages/PrivacyPage";
+import { TermsPage } from "./pages/TermsPage";
 
 export function App() {
   return (
@@ -33,6 +35,8 @@ export function App() {
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/activate" element={<ActivatePage />} />
                 <Route path="/pricing" element={<PricingPage />} />
+                <Route path="/privacy" element={<PrivacyPage />} />
+                <Route path="/terms" element={<TermsPage />} />
                 <Route path="/ext/credits/v1" element={<CreditsExtensionPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Route>
